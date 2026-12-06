@@ -186,7 +186,7 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
     <div id="plan"></div>
   </section>
   <section id="vRem" hidden><div id="rems"></div></section>
-  <div class="tools"><button id="backupBtn">نسخة احتياطية</button><button id="restoreBtn">استرجاع نسخة</button></div>
+  <div class="tools"><button id="backupBtn">نسخة احتياطية</button><button id="restoreBtn">استرجاع نسخة</button><button id="tgBtn">نسخة يومية على تليجرام</button></div>
   <p class="save" id="saveNote"></p>
 </main>
 <button class="fab" id="addBtn" hidden>+ دكتور جديد</button>
@@ -235,6 +235,23 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
     <label class="f"><span>ملاحظة للتذكير (اختياري)</span><input id="rNote" placeholder="مثلاً: يعرض بلميكورت للأطفال"></label>
     <p class="err" id="rErr"></p>
     <div class="btns"><button type="button" class="del" id="rClear">شيل التذكير</button><a id="rCal" href="#" target="_blank" rel="noopener">حطيه في التقويم</a><button type="button" class="pri" id="rSave">حفظ</button></div>
+  </div>
+</div>
+<div class="ov" id="ovT" hidden>
+  <div class="sheet">
+    <h2>نسخة يومية على تليجرام</h2>
+    <p class="meta">أول مرة تفتحي الموقع كل يوم، بيبعت نسخة احتياطية لوحده على تليجرام. الإعداد ده بيتحفظ على الموبايل ده بس.</p>
+    <ol class="meta" style="padding-inline-start:20px;margin:8px 0 12px">
+      <li>في تليجرام افتحي <b>@BotFather</b> وابعتي <b>/newbot</b>، واختاري اسم للبوت.</li>
+      <li>هيديكي <b>توكن</b> طويل — انسخيه والزقيه هنا.</li>
+      <li>افتحي البوت الجديد وابعتيله أي رسالة (مثلاً: أهلاً).</li>
+      <li>ارجعي هنا ودوسي «اربطي».</li>
+    </ol>
+    <label class="f"><span>توكن البوت</span><input id="tgToken" dir="ltr" autocomplete="off" placeholder="123456:ABC..."></label>
+    <p class="meta" id="tgState"></p>
+    <p class="err" id="tgErr"></p>
+    <div class="btns"><button type="button" class="del" id="tgOff">إلغاء الربط</button><button type="button" id="tgNow">ابعتي دلوقتي</button><button type="button" class="pri" id="tgLink">اربطي</button></div>
+    <div class="btns"><button type="button" id="tgClose">قفل</button></div>
   </div>
 </div>
 <div class="ov" id="ov2" hidden>
@@ -452,7 +469,7 @@ $('rNote').oninput=()=>{$('rCal').href=calLink()};
 $('rCal').onclick=e=>{if(!rPick){e.preventDefault();$('rErr').textContent='اختاري اليوم الأول'}};
 $('rSave').onclick=()=>{if(!rPick){$('rErr').textContent='اختاري اليوم الأول';return}rDoc.remind=rPick;const n=$('rNote').value.trim();if(n)rDoc.remindNote=n;else delete rDoc.remindNote;$('ovR').hidden=true;save()};
 $('rClear').onclick=()=>{delete rDoc.remind;delete rDoc.remindNote;$('ovR').hidden=true;save()};
-for(const o of ['ov','ovR','ov2'])$(o).addEventListener('click',e=>{if(e.target.id===o)$(o).hidden=true});
+for(const o of ['ov','ovR','ov2','ovT'])$(o).addEventListener('click',e=>{if(e.target.id===o)$(o).hidden=true});
 
 // ---- backup ----
 let mode='';
@@ -462,6 +479,34 @@ $('bClose').onclick=()=>$('ov2').hidden=true;
 $('bGo').onclick=async()=>{
   if(mode==='b'){try{await navigator.clipboard.writeText($('bText').value);$('bErr').textContent='اتنسخت ✓'}catch(e){$('bText').focus();$('bText').setSelectionRange(0,1e7);$('bErr').textContent='الكلام اتحدد — دوسي عليه واختاري Copy'}return}
   try{const a=JSON.parse($('bText').value);if(!Array.isArray(a))throw 0;st.doctors=a.filter(d=>d&&d.name&&AREAS[d.area]&&ALLT.includes(+d.time||0)).map(d=>({...d,kind:kindOf(d),time:+d.time||0}));$('ov2').hidden=true;save()}catch(e){$('bErr').textContent='النسخة دي مش مظبوطة'}};
+
+// ---- telegram daily backup (settings live only on this device) ----
+const TG='tg-v1';
+const tgGet=()=>{try{return JSON.parse(localStorage.getItem(TG)||'null')}catch(e){return null}};
+const tgSet=v=>{try{v?localStorage.setItem(TG,JSON.stringify(v)):localStorage.removeItem(TG)}catch(e){}};
+const tgApi=(tok,m)=>'https://api.telegram.org/bot'+encodeURIComponent(tok).replace(/%3A/g,':')+'/'+m;
+async function tgSend(manual){const c=tgGet();if(!c||!c.token||!c.chat)return false;
+  const T=today(),D=st.doctors,body=new FormData();
+  body.append('chat_id',c.chat);
+  body.append('caption',`نسخة احتياطية — ${dname(T)} ${short(T)}\n${D.length} مكان · ${D.filter(d=>d.visited===T).length} زيارة النهارده\nللاسترجاع: انسخي الكلام اللي في الملف والزقيه في «استرجاع نسخة».`);
+  body.append('document',new Blob([JSON.stringify(D)],{type:'text/plain'}),'backup-'+T+'.txt');
+  try{const r=await fetch(tgApi(c.token,'sendDocument'),{method:'POST',body});const j=await r.json();if(!j.ok)throw new Error(j.description||'');
+    c.last=T;tgSet(c);if(manual)$('tgErr').textContent='اتبعتت ✓';tgShow();return true}
+  catch(e){if(manual)$('tgErr').textContent='مابعتتش: '+(e.message||'اتأكدي من النت');return false}}
+function tgShow(){const c=tgGet();$('tgToken').value=c?.token||'';$('tgState').textContent=c?.chat?('مربوط ✓'+(c.last?' — آخر نسخة اتبعتت '+dname(c.last)+' '+short(c.last):'')):'مش مربوط لسه';$('tgOff').hidden=!c;$('tgNow').hidden=!c?.chat;$('tgBtn').textContent=c?.chat?'تليجرام ✓':'نسخة يومية على تليجرام'}
+$('tgBtn').onclick=()=>{$('tgErr').textContent='';tgShow();$('ovT').hidden=false};
+$('tgClose').onclick=()=>$('ovT').hidden=true;
+$('tgOff').onclick=()=>{tgSet(null);tgShow();$('tgErr').textContent='اتلغى الربط'};
+$('tgNow').onclick=()=>{$('tgErr').textContent='بيتبعت…';tgSend(true)};
+$('tgLink').onclick=async()=>{const tok=$('tgToken').value.trim();$('tgErr').textContent='';if(!/^\d+:[\w-]{20,}$/.test(tok)){$('tgErr').textContent='التوكن شكله مش مظبوط — انسخيه تاني من BotFather';return}
+  $('tgErr').textContent='بيدور على الشات…';
+  try{const r=await fetch(tgApi(tok,'getUpdates'));const j=await r.json();if(!j.ok)throw new Error(j.description||'التوكن غلط');
+    const u=[...j.result].reverse().find(x=>(x.message||x.edited_message)?.chat);const chat=u&&(u.message||u.edited_message).chat.id;
+    if(!chat){$('tgErr').textContent='ابعتي أي رسالة للبوت الأول، وبعدين دوسي «اربطي» تاني';return}
+    tgSet({token:tok,chat});$('tgErr').textContent='اتربط، وبيبعت أول نسخة…';await tgSend(true)}
+  catch(e){$('tgErr').textContent='مقدرتش أربط: '+(e.message||'اتأكدي من النت')}};
+tgShow();
+setTimeout(()=>{const c=tgGet();if(c&&c.chat&&c.last!==today())tgSend(false)},2500);
 
 render();
 (async()=>{try{art=await window.claude?.use?.('artifact')}catch(e){art=null}
