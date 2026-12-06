@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="الدكاترة">
-<title>زيارات الدقي والمهندسين</title>
+<meta name="apple-mobile-web-app-title" content="الزيارات">
+<title>زيارات — خط السير</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical field tool for a medical rep on an iPhone — calm, quick, thumb-friendly
-   IDEA: a rep's day sheet and weekly route card: clinics under big hanging arrival hours
-   PICTURE: the working list itself, times hanging in the margin; week plan as day cards
+   IDEA: a rep's route card: "where am I going, between which hours" answered with the visits that fit
+   PICTURE: the trip finder on home + three big section icons; lists hang under big arrival hours
    COLOUR and TYPE: deep clinic blue, white cards, coral accent; Readex Pro
-   LAYOUT: one column, tabs + sticky filters, add button floating at the thumb */
-:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#0f1b2d;--mute:#5b6b80;--line:#d8e0ea;--brand:#123c69;--hr:#123c69;--acc:#e8542f;--ok:#1d7a4c;--dk:#e3eefb;--mh:#fdeee7;--sy:#7a2fb5;--pu:#0b7f8f;--warn:#fff3d6;--warnInk:#8a5a00}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1524;--card:#13223a;--ink:#e8eef7;--mute:#93a3b8;--line:#22344f;--brand:#1d4f86;--hr:#8fbaf0;--ok:#2f9e66;--dk:#1a3355;--mh:#3a2622;--warn:#3a2e12;--warnInk:#f3c766}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b1524;--card:#13223a;--ink:#e8eef7;--mute:#93a3b8;--line:#22344f;--brand:#1d4f86;--hr:#8fbaf0;--ok:#2f9e66;--dk:#1a3355;--mh:#3a2622;--warn:#3a2e12;--warnInk:#f3c766}
+   LAYOUT: one column, tabs, sticky filters, add button floating at the thumb */
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#0f1b2d;--mute:#5b6b80;--line:#d8e0ea;--brand:#123c69;--hr:#123c69;--acc:#e8542f;--ok:#1d7a4c;--chip:#e3eefb;--sy:#7a2fb5;--pu:#0b7f8f;--warn:#fff3d6;--warnInk:#8a5a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1524;--card:#13223a;--ink:#e8eef7;--mute:#93a3b8;--line:#22344f;--brand:#1d4f86;--hr:#8fbaf0;--ok:#2f9e66;--chip:#1a3355;--warn:#3a2e12;--warnInk:#f3c766}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1524;--card:#13223a;--ink:#e8eef7;--mute:#93a3b8;--line:#22344f;--brand:#1d4f86;--hr:#8fbaf0;--ok:#2f9e66;--chip:#1a3355;--warn:#3a2e12;--warnInk:#f3c766}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -28,19 +28,19 @@ button{cursor:pointer;-webkit-appearance:none;appearance:none}
 </head>
 <body>
 <style>
-header{background:var(--brand);color:#fff;padding:20px max(5vw,16px) 0}
-header h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.1;font-weight:700;text-wrap:balance}
+header{background:var(--brand);color:#fff;padding:18px max(5vw,16px) 0}
+header h1{margin:0;font-size:clamp(26px,6vw,36px);line-height:1.1;font-weight:700}
 header p{margin:6px 0 0;opacity:.85;font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .stat{background:rgba(255,255,255,.13);border-radius:12px;padding:8px 10px;font-size:13px}
 .stat b{font-size:20px;display:block;line-height:1.15}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
 .tabs button{border:0;background:none;color:#fff;opacity:.7;min-height:48px;font-size:15px;font-weight:500;border-bottom:3px solid transparent}
 .tabs button[aria-selected=true]{opacity:1;border-bottom-color:var(--acc)}
 .tabs i{font-style:normal;background:var(--acc);border-radius:999px;padding:0 7px;font-size:12px;margin-inline-start:4px}
 </style>
 <header>
-  <h1>زيارات الدقي والمهندسين</h1>
+  <h1>الزيارات</h1>
   <p>مستشفيات · صيدليات · عيادات — سيمبيكورت وبلميكورت</p>
   <div class="stats" id="stats"></div>
   <nav class="tabs" role="tablist">
@@ -52,26 +52,22 @@ header p{margin:6px 0 0;opacity:.85;font-size:15px}
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(5vw,16px) 8px;border-bottom:1px solid var(--line)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
-.seg button{border:0;background:none;border-radius:10px;min-height:42px;font-weight:500;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
-.seg small{opacity:.75;font-size:13px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;white-space:nowrap;font-size:15px}
-.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+#times button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
 #specs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chips button[disabled]{opacity:.4}
-.row{display:flex;gap:8px;margin-top:8px;align-items:center}
+.row{display:flex;gap:8px;margin-top:6px;align-items:center}
 .row input[type=search]{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-size:16px;-webkit-appearance:none}
 .row label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}
 </style>
 <div class="bar" id="bar" hidden>
-  <div class="seg" id="seg" role="group" aria-label="المنطقة"></div>
+  <div class="chips" id="areas" role="group" aria-label="المنطقة"></div>
   <div class="chips" id="specs" role="group" aria-label="التخصص"></div>
   <div class="chips" id="times" role="group" aria-label="الميعاد"></div>
   <div class="row">
-    <input id="q" type="search" placeholder="دوري بالاسم أو الشارع">
+    <input id="q" type="search" placeholder="دوّر بالاسم أو الشارع">
     <label><input type="checkbox" id="hideDone"> خبّي اللي اتزاروا</label>
   </div>
 </div>
@@ -80,20 +76,46 @@ header p{margin:6px 0 0;opacity:.85;font-size:15px}
 main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto}
 .src{font-size:13px;color:var(--mute);margin:0 0 14px}
 .banner{display:block;width:100%;text-align:start;background:var(--warn);color:var(--warnInk);border:0;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:15px;font-weight:500}
+/* trip finder */
+.trip{background:var(--brand);color:#fff;border-radius:20px;padding:16px;margin-bottom:16px}
+.trip h2{margin:0 0 10px;font-size:22px;line-height:1.2}
+.trip .tr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.trip label{display:grid;gap:4px;font-size:13px;opacity:.9}
+.trip select{min-height:46px;border:0;border-radius:12px;padding:0 10px;font-size:16px;background:#fff;color:#0f1b2d;-webkit-appearance:none;appearance:none}
+.trip button{width:100%;margin-top:10px;min-height:50px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:17px;font-weight:700}
+.tiles{display:grid;gap:12px}
+.tile{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.tile .ic{width:68px;height:68px;border-radius:18px;display:grid;place-items:center}
+.tile .ic svg{width:40px;height:40px}
+.tile b{display:block;font-size:21px;line-height:1.2}
+.tile span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.tile .go{font-size:26px;color:var(--mute)}
+.k-hosp{--kc:#c0392b;--kb:#fde8e5}.k-pharm{--kc:#17804f;--kb:#e2f5ea}.k-clinic{--kc:#1f5fa8;--kb:#e3eefb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-hosp{--kb:#3b1b18}:root:not([data-theme=light]) .k-pharm{--kb:#123224}:root:not([data-theme=light]) .k-clinic{--kb:#16294a}}
+:root[data-theme=dark] .k-hosp{--kb:#3b1b18}:root[data-theme=dark] .k-pharm{--kb:#123224}:root[data-theme=dark] .k-clinic{--kb:#16294a}
+.ic{background:var(--kb);color:var(--kc)}
+.sechead{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.sechead button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;font-size:15px}
+.sechead h2{margin:0;font-size:24px}
+/* list */
 .slot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;margin-bottom:18px}
 .hr{text-align:center;padding-top:6px;align-self:start}
 .hr b{display:block;font-size:30px;line-height:1;color:var(--hr);font-weight:700}
-.hr b.unk{font-size:17px;line-height:1.2}
+.hr b.unk{font-size:16px;line-height:1.2}
 .hr span{font-size:12px;color:var(--mute)}
 .cards{display:grid;gap:10px}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .doc.done{opacity:.6}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.who{flex:1;display:flex;gap:12px;align-items:flex-start}
+.pin{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;text-decoration:none;position:relative}
+.pin svg{width:28px;height:28px}
+.pin i{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;background:var(--kc);color:#fff;border-radius:999px;padding:0 6px;white-space:nowrap}
+.pin.nogps i{background:var(--mute)}
 .doc h3{margin:0;font-size:18px;line-height:1.3}
 .tags{display:flex;gap:4px;flex-direction:column;align-items:flex-end}
-.tag{font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.tag.dokki{background:var(--dk)}.tag.mohandessin{background:var(--mh)}
-.tag.sp{border:1px solid var(--line)}
+.tag{font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap;background:var(--chip)}
+.tag.sp{background:none;border:1px solid var(--line)}
 .meta{color:var(--mute);font-size:14px;margin-top:3px}
 .note{font-size:14px;margin-top:6px;background:var(--bg);border-radius:10px;padding:6px 10px}
 .rem{font-size:14px;margin-top:6px;background:var(--warn);color:var(--warnInk);border-radius:10px;padding:6px 10px;font-weight:500}
@@ -108,97 +130,80 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
 .acts .v[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .acts .x{color:var(--acc);border-color:var(--acc)}
 .acts .x.armed{background:var(--acc);color:#fff}
-.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.empty{text-align:center;color:var(--mute);padding:36px 10px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .tools button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 16px;font-size:14px}
 .save{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
 .fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 26px;font-size:17px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:6;white-space:nowrap}
-/* home tiles + icons */
-.tiles{display:grid;gap:14px}
-.tile{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 2px 0 var(--line)}
-.tile .ic{width:76px;height:76px;border-radius:20px;display:grid;place-items:center}
-.tile .ic svg{width:44px;height:44px}
-.tile b{display:block;font-size:22px;line-height:1.2}
-.tile span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-.tile .go{font-size:26px;color:var(--mute)}
-.k-hosp{--kc:#c0392b;--kb:#fde8e5}.k-pharm{--kc:#17804f;--kb:#e2f5ea}.k-clinic{--kc:#1f5fa8;--kb:#e3eefb}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-hosp{--kb:#3b1b18}:root:not([data-theme=light]) .k-pharm{--kb:#123224}:root:not([data-theme=light]) .k-clinic{--kb:#16294a}}
-:root[data-theme=dark] .k-hosp{--kb:#3b1b18}:root[data-theme=dark] .k-pharm{--kb:#123224}:root[data-theme=dark] .k-clinic{--kb:#16294a}
-.ic{background:var(--kb);color:var(--kc)}
-.pin{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;text-decoration:none;position:relative}
-.pin svg{width:28px;height:28px}
-.pin i{position:absolute;bottom:-6px;inset-inline-start:50%;transform:translateX(50%);font-style:normal;font-size:10px;background:var(--kc);color:#fff;border-radius:999px;padding:0 6px;white-space:nowrap}
-.top .who{flex:1;display:flex;gap:12px;align-items:flex-start}
-.sechead{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-.sechead button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;font-size:15px}
-.sechead h2{margin:0;font-size:24px}
-.pr .k{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-inline-end:6px}
-/* plan + reminders */
-.ptop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
-.ptop h2,.sec h2{margin:0 0 4px;font-size:22px;line-height:1.2}
-.ptop p{margin:0 0 10px;color:var(--mute);font-size:14px}
-.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cfg label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.cfg select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:0 10px;font-size:16px}
-.wd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.wd label{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:14px}
-.big{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:700}
+/* route list (trip, plan, reminders) */
 .day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
 .day.today{border:2px solid var(--acc)}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .dh b{font-size:18px}
 .dh span{font-size:13px;color:var(--mute)}
+.dset{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.dset select{min-height:42px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 8px;font-size:15px;-webkit-appearance:none;appearance:none}
 .pr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
 .pr:last-child{border-bottom:0}
 .pr .t{font-weight:700;color:var(--hr);font-size:15px;text-align:center;white-space:nowrap}
 .pr .t.u{font-weight:400;color:var(--mute);font-size:12px}
 .pr .n{font-weight:500;line-height:1.3}
 .pr .n small{display:block;color:var(--mute);font-weight:400;font-size:13px}
-.pr .b{display:flex;gap:6px}
+.pr .k{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kc);margin-inline-end:6px}
+.pr .b{display:flex;gap:6px;align-items:center}
 .pr .b button{border:1px solid var(--line);background:none;border-radius:10px;min-height:40px;min-width:44px;padding:0 10px;font-size:14px}
 .pr .b .v[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.pr .b .pin{width:40px;height:40px}.pr .b .pin svg{width:24px;height:24px}
 .pr.done .n{text-decoration:line-through;opacity:.6}
+.route{display:block;text-align:center;margin:10px 14px 14px;min-height:46px;line-height:46px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700}
+.more{padding:10px 14px;font-size:14px;color:var(--mute)}
+.more summary{cursor:pointer;min-height:32px}
 .sec{margin-bottom:22px}
+.sec h2{margin:0 0 4px;font-size:22px}
 .sec>p{margin:0 0 10px;color:var(--mute);font-size:14px}
-@media(max-width:380px){.pr{grid-template-columns:52px minmax(0,1fr)}.pr .b{grid-column:2}}
+@media(max-width:380px){.pr{grid-template-columns:52px minmax(0,1fr)}.pr .b{grid-column:2}.trip .tr,.dset{grid-template-columns:1fr 1fr}.trip .tr label:first-child,.dset select:first-child{grid-column:1/-1}}
 </style>
 <main>
   <button class="banner" id="todayBanner" hidden></button>
-  <section id="vHome"><div class="tiles" id="tiles"></div></section>
+  <section id="vHome">
+    <div class="trip">
+      <h2>رايح فين دلوقتي؟</h2>
+      <div class="tr">
+        <label>المنطقة<select id="tArea"></select></label>
+        <label>من<select id="tFrom"></select></label>
+        <label>لحد<select id="tTo"></select></label>
+      </div>
+      <button id="tGo">وريني الزيارات</button>
+    </div>
+    <div id="tripOut"></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
   <section id="vList" hidden>
     <div class="sechead"><button id="backBtn">→ رجوع</button><h2 id="secTitle"></h2></div>
-    <p class="src" id="srcNote"></p>
     <div id="list"></div>
   </section>
   <section id="vPlan" hidden>
-    <div class="ptop">
-      <h2 id="planTitle">خطة الأسبوع</h2>
-      <p>كل يوم منطقة واحدة: المستشفيات الصبح، وبعدها الصيدليات، وبعدها العيادات بميعاد وصول الدكاترة. بتبدأ باللي عليهم تذكير واللي بقالهم أكتر وقت متزاروش.</p>
-      <div class="cfg">
-        <label>مستشفيات في اليوم<select id="cPerH"></select></label>
-        <label>صيدليات في اليوم<select id="cPerP"></select></label>
-        <label>عيادات في اليوم<select id="cPer"></select></label>
-        <label>تخصص العيادات<select id="cSpec"><option value="all">كل التخصصات</option><option value="ped">أطفال</option><option value="chest">صدر</option><option value="int">باطنة</option></select></label>
-      </div>
-      <div class="wd" id="cDays"></div>
-      <button class="big" id="genPlan">اعملي خطة الأسبوع</button>
-    </div>
+    <p class="src">حدد لكل يوم المنطقة اللي رايحها والساعات، والخطة بتطلعلك كل الأماكن اللي ضفتها في المنطقة دي وميعادها جوه الساعات دي، مترتبة بالميعاد.</p>
     <div id="plan"></div>
   </section>
   <section id="vRem" hidden><div id="rems"></div></section>
   <div class="tools"><button id="backupBtn">نسخة احتياطية</button><button id="restoreBtn">استرجاع نسخة</button><button id="tgBtn">نسخة يومية على تليجرام</button></div>
   <p class="save" id="saveNote"></p>
 </main>
-<button class="fab" id="addBtn" hidden>+ دكتور جديد</button>
+<button class="fab" id="addBtn" hidden>+ إضافة</button>
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(5,12,24,.55);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
 .sheet h2{margin:0 0 12px;font-size:22px}
 .f{display:grid;gap:4px;margin-bottom:12px}
-.f span{font-size:14px;color:var(--mute)}
+.f>span{font-size:14px;color:var(--mute)}
 .f input,.f select,.f textarea{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-size:16px;width:100%;-webkit-appearance:none;appearance:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gps{border:2px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.gps button{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--ok);color:#fff;font-size:16px;font-weight:700}
+.gps p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.gps p a{color:inherit}
 .btns{display:flex;gap:10px;margin-top:6px}
 .btns button,.btns a{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:500;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .btns .pri{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -210,16 +215,20 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
 </style>
 <div class="ov" id="ov" hidden>
   <form class="sheet" id="form">
-    <h2 id="fTitle">دكتور جديد</h2>
+    <h2 id="fTitle">إضافة</h2>
+    <div class="gps">
+      <button type="button" id="fGps">📍 احفظ اللوكيشن اللي أنا فيه دلوقتي</button>
+      <p id="fGpsState">مفيش لوكيشن محفوظ.</p>
+    </div>
     <label class="f"><span>النوع</span><select id="fKind"><option value="clinic">عيادة دكتور</option><option value="hosp">مستشفى</option><option value="pharm">صيدلية</option></select></label>
     <label class="f"><span id="fNameL">الاسم</span><input id="fName" required></label>
     <div class="two">
-      <label class="f" id="fSpecW"><span>التخصص</span><select id="fSpec"><option value="ped">أطفال</option><option value="chest">صدر</option><option value="int">باطنة</option></select></label>
-      <label class="f"><span>المنطقة</span><select id="fArea"><option value="dokki">الدقي</option><option value="mohandessin">المهندسين</option></select></label>
+      <label class="f" id="fSpecW"><span>التخصص</span><select id="fSpec"><option value="ped">أطفال</option><option value="chest">صدر</option><option value="int">باطنة</option><option value="other">تاني</option></select></label>
+      <label class="f"><span>المنطقة</span><select id="fArea"></select></label>
     </div>
-    <label class="f" id="fSubW"><span>تفاصيل التخصص</span><input id="fSub" placeholder="مثلاً: أطفال وحساسية صدر"></label>
+    <label class="f" id="fNewAreaW" hidden><span>اسم المنطقة الجديدة</span><input id="fNewArea" placeholder="مثلاً: العجوزة"></label>
     <label class="f"><span id="fTimeL">الميعاد</span><select id="fTime"></select></label>
-    <label class="f"><span>العنوان</span><input id="fAddr"></label>
+    <label class="f"><span>العنوان</span><input id="fAddr" placeholder="الشارع / علامة مميزة"></label>
     <label class="f"><span>التليفون</span><input id="fPhone" inputmode="tel"></label>
     <label class="f"><span>ملاحظات</span><textarea id="fNote" rows="2"></textarea></label>
     <p class="err" id="fErr"></p>
@@ -228,29 +237,29 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
 </div>
 <div class="ov" id="ovR" hidden>
   <div class="sheet">
-    <h2 id="rTitle">فكّريني</h2>
-    <p class="meta">التذكير بيظهر في تبويب «التذكيرات» وفي أول الصفحة يوم ما ييجي. ولو عايزة تنبيه على الموبايل كمان، دوسي «حطيه في التقويم» بعد ما تختاري اليوم.</p>
+    <h2 id="rTitle">فكّرني</h2>
+    <p class="meta">التذكير بيظهر في «التذكيرات» وفي أول الصفحة يوم ما ييجي. ولتنبيه على الموبايل: «حطه في التقويم».</p>
     <div class="quick" id="rQuick"></div>
-    <label class="f"><span>أو اختاري يوم</span><input type="date" id="rDate"></label>
-    <label class="f"><span>ملاحظة للتذكير (اختياري)</span><input id="rNote" placeholder="مثلاً: يعرض بلميكورت للأطفال"></label>
+    <label class="f"><span>أو اختار يوم</span><input type="date" id="rDate"></label>
+    <label class="f"><span>ملاحظة (اختياري)</span><input id="rNote"></label>
     <p class="err" id="rErr"></p>
-    <div class="btns"><button type="button" class="del" id="rClear">شيل التذكير</button><a id="rCal" href="#" target="_blank" rel="noopener">حطيه في التقويم</a><button type="button" class="pri" id="rSave">حفظ</button></div>
+    <div class="btns"><button type="button" class="del" id="rClear">شيل التذكير</button><a id="rCal" href="#" target="_blank" rel="noopener">حطه في التقويم</a><button type="button" class="pri" id="rSave">حفظ</button></div>
   </div>
 </div>
 <div class="ov" id="ovT" hidden>
   <div class="sheet">
     <h2>نسخة يومية على تليجرام</h2>
-    <p class="meta">أول مرة تفتحي الموقع كل يوم، بيبعت نسخة احتياطية لوحده على تليجرام. الإعداد ده بيتحفظ على الموبايل ده بس.</p>
+    <p class="meta">أول مرة تفتح الموقع كل يوم، بيبعت نسخة احتياطية لوحده على تليجرام. الإعداد ده بيتحفظ على الموبايل ده بس.</p>
     <ol class="meta" style="padding-inline-start:20px;margin:8px 0 12px">
-      <li>في تليجرام افتحي <b>@BotFather</b> وابعتي <b>/newbot</b>، واختاري اسم للبوت.</li>
-      <li>هيديكي <b>توكن</b> طويل — انسخيه والزقيه هنا.</li>
-      <li>افتحي البوت الجديد وابعتيله أي رسالة (مثلاً: أهلاً).</li>
-      <li>ارجعي هنا ودوسي «اربطي».</li>
+      <li>في تليجرام افتح <b>@BotFather</b> وابعت <b>/newbot</b> واختار اسم للبوت.</li>
+      <li>هيديك <b>توكن</b> طويل — انسخه والزقه هنا.</li>
+      <li>افتح البوت الجديد وابعتله أي رسالة.</li>
+      <li>ارجع هنا ودوس «اربط».</li>
     </ol>
     <label class="f"><span>توكن البوت</span><input id="tgToken" dir="ltr" autocomplete="off" placeholder="123456:ABC..."></label>
     <p class="meta" id="tgState"></p>
     <p class="err" id="tgErr"></p>
-    <div class="btns"><button type="button" class="del" id="tgOff">إلغاء الربط</button><button type="button" id="tgNow">ابعتي دلوقتي</button><button type="button" class="pri" id="tgLink">اربطي</button></div>
+    <div class="btns"><button type="button" class="del" id="tgOff">إلغاء الربط</button><button type="button" id="tgNow">ابعت دلوقتي</button><button type="button" class="pri" id="tgLink">اربط</button></div>
     <div class="btns"><button type="button" id="tgClose">قفل</button></div>
   </div>
 </div>
@@ -264,21 +273,21 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
   </div>
 </div>
 
-<script type="application/json" id="data">{"v": 3, "doctors": [{"id": "w0", "name": "د. نجلاء سليم", "spec": "ped", "sub": "أطفال وحساسية أطفال", "area": "mohandessin", "time": 0, "addr": "19 ش البطل أحمد عبد العزيز، أمام معامل ألفا", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w1", "name": "د. نهلة عطية", "spec": "ped", "sub": "أطفال وحساسية صدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w2", "name": "د. مها أبو حشيش", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "mohandessin", "time": 0, "addr": "ش مصدق تقاطع محيي الدين أبو العز", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w3", "name": "د. مروة أحمد صدقي", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "mohandessin", "time": 0, "addr": "ش مصدق تقاطع محيي الدين أبو العز", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w4", "name": "د. حسين حجاب", "spec": "ped", "sub": "أطفال", "area": "mohandessin", "time": 0, "addr": "ش شهاب", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w5", "name": "د. محمد شيرين يحيى", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "mohandessin", "time": 0, "addr": "ش سوريا، أعلى توكيل", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w6", "name": "د. عمرو مصطفى", "spec": "ped", "sub": "أطفال وصدر وحساسية", "area": "mohandessin", "time": 0, "addr": "امتداد ش يوليو، ميدان لبنان", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w7", "name": "د. شيماء فراج", "spec": "ped", "sub": "أطفال وأمراض دم", "area": "mohandessin", "time": 0, "addr": "امتداد ش يوليو، ميدان لبنان", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w8", "name": "د. عائشة المرصفي", "spec": "ped", "sub": "أستاذ أطفال ومناعة", "area": "mohandessin", "time": 1020, "addr": "71 ش جامعة الدول العربية", "phone": "", "note": "العيادة السبت والأربع من 5 لـ 8 م", "web": true, "kind": "clinic"}, {"id": "w9", "name": "د. طارق أحمد عبد الجواد شاهين", "spec": "ped", "sub": "أستاذ أطفال", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w10", "name": "د. أحمد رؤوف", "spec": "ped", "sub": "استشاري أطفال", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w11", "name": "د. عماد عزت", "spec": "ped", "sub": "أطفال", "area": "mohandessin", "time": 0, "addr": "ش شهاب", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w12", "name": "د. ياسر بدير", "spec": "ped", "sub": "أطفال", "area": "mohandessin", "time": 0, "addr": "ش السودان، الدور الأول، قرب البربري", "phone": "0237606280", "note": "", "web": true, "kind": "clinic"}, {"id": "w13", "name": "د. جمال الدين محمد عباس", "spec": "ped", "sub": "أطفال وحساسية صدر أطفال", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "الموقع كاتب الدقي والمهندسين — اتأكدي من المنطقة", "web": true, "kind": "clinic"}, {"id": "w14", "name": "د. رامز بادير", "spec": "ped", "sub": "استشاري أطفال", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "الموقع كاتب الدقي والمهندسين — اتأكدي من المنطقة", "web": true, "kind": "clinic"}, {"id": "w15", "name": "د. نورمين قداح", "spec": "ped", "sub": "أطفال", "area": "dokki", "time": 0, "addr": "45 ش الدقي", "phone": "0237483927", "note": "", "web": true, "kind": "clinic"}, {"id": "w16", "name": "د. أمال صبري", "spec": "ped", "sub": "أطفال", "area": "dokki", "time": 0, "addr": "ش الدقي", "phone": "01006345060", "note": "", "web": true, "kind": "clinic"}, {"id": "w17", "name": "د. علياء عادل علي", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "dokki", "time": 0, "addr": "ش قاسم", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w18", "name": "د. جيهان أحمد سامي", "spec": "ped", "sub": "استشاري أطفال", "area": "dokki", "time": 0, "addr": "ش مصدق", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w19", "name": "د. عبير محمد عرفة", "spec": "ped", "sub": "أطفال", "area": "dokki", "time": 0, "addr": "ش بابل", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w20", "name": "د. محمد أبو العلا", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w21", "name": "د. محمد عبد الحفيظ", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "dokki", "time": 0, "addr": "ش مصدق", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w22", "name": "د. أسامة صلاح الدين", "spec": "ped", "sub": "استشاري أطفال", "area": "dokki", "time": 0, "addr": "ش مصدق", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w23", "name": "د. حسام صلاح عاشور", "spec": "ped", "sub": "أطفال وحساسية صدر", "area": "dokki", "time": 0, "addr": "ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w24", "name": "د. عائشة عبد الله حسين", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "dokki", "time": 0, "addr": "ش ميشيل باخوم متفرع من ش نادي الصيد", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w25", "name": "د. يمنى أحمد حسني", "spec": "ped", "sub": "أطفال وسكر وغدد", "area": "dokki", "time": 720, "addr": "ش مصدق", "phone": "", "note": "موقع الحجز كاتب أول ميعاد 12 الضهر", "web": true, "kind": "clinic"}, {"id": "w26", "name": "د. محمد علي حجازي", "spec": "ped", "sub": "أستاذ أطفال", "area": "dokki", "time": 0, "addr": "ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w27", "name": "د. سارة حماد", "spec": "ped", "sub": "أطفال وحديثي الولادة", "area": "dokki", "time": 0, "addr": "عيادات الأمل، ش داير الناحية", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w28", "name": "د. خالد حسين", "spec": "chest", "sub": "أستاذ صدر وحساسية", "area": "mohandessin", "time": 0, "addr": "ش البطل أحمد عبد العزيز", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w29", "name": "د. هاجر أحمد", "spec": "chest", "sub": "صدر وحساسية ومناعة", "area": "mohandessin", "time": 0, "addr": "ش جامعة الدول، جنب محمصة العروبة ومترو جامعة الدول", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w30", "name": "د. ريهام حسن قنديل", "spec": "chest", "sub": "أستاذ صدر — قصر العيني", "area": "mohandessin", "time": 0, "addr": "ميدان طيبة، خلف أسماك قدورة", "phone": "", "note": "الكشف بأسبقية الحضور", "web": true, "kind": "clinic"}, {"id": "w31", "name": "د. نائف سالم", "spec": "chest", "sub": "استشاري صدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w32", "name": "د. نائف جمعان", "spec": "chest", "sub": "استشاري صدر وتدرن", "area": "mohandessin", "time": 0, "addr": "ش الزهراء متفرع من ش جدة", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w33", "name": "د. مصطفى إسماعيل", "spec": "chest", "sub": "استشاري صدر وحساسية", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w34", "name": "د. مكاريوس إيادير", "spec": "chest", "sub": "باطنة وصدر وحساسية", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w35", "name": "د. أحمد رحب", "spec": "chest", "sub": "أخصائي صدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w36", "name": "د. محمد نجاتي", "spec": "chest", "sub": "استشاري صدر وحساسية صدر", "area": "mohandessin", "time": 900, "addr": "25 ش مكة تقاطع محيي الدين أبو العز (تكنو كلينك)", "phone": "01009450728", "note": "الأربع من 3 لـ 5 م، والسبت بالليل", "web": true, "kind": "clinic"}, {"id": "w37", "name": "د. حسين المصري", "spec": "chest", "sub": "صدر وربو وحساسية", "area": "mohandessin", "time": 0, "addr": "ش دمشق", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w38", "name": "د. باسم مشالي", "spec": "chest", "sub": "أخصائي صدر وتدرن", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w39", "name": "د. محمد فارس ذكي", "spec": "chest", "sub": "استشاري صدر — مستشفى الشرطة", "area": "mohandessin", "time": 1020, "addr": "", "phone": "", "note": "موقع الحجز كاتب من 5 م", "web": true, "kind": "clinic"}, {"id": "w40", "name": "د. سالي البغدادي", "spec": "chest", "sub": "صدر", "area": "mohandessin", "time": 0, "addr": "ش جامعة الدول العربية", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w41", "name": "د. إسلام نمير سلامة", "spec": "chest", "sub": "صدر وباطنة", "area": "mohandessin", "time": 0, "addr": "ش جامعة الدول، جنب نادي الزمالك", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w42", "name": "د. نيفين محمود أمين", "spec": "chest", "sub": "صدر وحساسية", "area": "mohandessin", "time": 0, "addr": "210 ش السودان", "phone": "01226389355", "note": "تليفون تاني: 0233451233", "web": true, "kind": "clinic"}, {"id": "w43", "name": "د. محمد شاهين", "spec": "chest", "sub": "صدر وحساسية", "area": "mohandessin", "time": 0, "addr": "19 ش لبنان", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w44", "name": "د. حسام الدين الأنور", "spec": "chest", "sub": "صدر وحساسية", "area": "mohandessin", "time": 0, "addr": "90 ش أحمد عرابي", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w45", "name": "د. طارق صفوت", "spec": "chest", "sub": "صدر وحساسية", "area": "mohandessin", "time": 0, "addr": "55 ش عبد المنعم رياض، برج القاهرة الطبي", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w46", "name": "د. طارق غيث", "spec": "chest", "sub": "أستاذ حساسية ومناعة", "area": "mohandessin", "time": 0, "addr": "2 ش الفواكه، جنب جامع مصطفى محمود", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w47", "name": "د. يحيى أحمد زكريا", "spec": "chest", "sub": "حساسية وصدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w48", "name": "د. مصطفى الشاذلي", "spec": "chest", "sub": "حساسية وصدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w49", "name": "د. محمد المهدي", "spec": "chest", "sub": "حساسية وصدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w50", "name": "د. عمر خليف", "spec": "chest", "sub": "حساسية وصدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w51", "name": "د. حسام حسني", "spec": "chest", "sub": "حساسية وصدر", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w52", "name": "د. رائف حسني إمام", "spec": "chest", "sub": "أستاذ صدر وحساسية", "area": "dokki", "time": 0, "addr": "23 ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w53", "name": "د. غازي عبد المنعم", "spec": "chest", "sub": "استشاري صدر وحساسية", "area": "dokki", "time": 0, "addr": "ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w54", "name": "د. محمد حلمي", "spec": "chest", "sub": "استشاري صدر — الأزهر", "area": "dokki", "time": 0, "addr": "ش التحرير، أمام مترو البحوث", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w55", "name": "د. دعاء أحمد", "spec": "chest", "sub": "باطنة وصدر", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w56", "name": "د. هيثم حسان", "spec": "chest", "sub": "صدر وحساسية", "area": "dokki", "time": 0, "addr": "ش الكوثر", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w57", "name": "د. محمود أحمد توفيق", "spec": "chest", "sub": "صدر", "area": "dokki", "time": 0, "addr": "ش التحرير، جنب مترو البحوث", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w58", "name": "د. عبد الرؤوف محمود", "spec": "chest", "sub": "صدر", "area": "dokki", "time": 0, "addr": "ش التحرير، جنب مترو البحوث", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w59", "name": "د. محمد فتحي التهامي", "spec": "chest", "sub": "استشاري صدر وحساسية", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w60", "name": "د. أماني تودري", "spec": "chest", "sub": "باطنة وصدر وحساسية", "area": "dokki", "time": 0, "addr": "41 ميدان الدقي، الدور 4", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w61", "name": "د. معتز صلاح الدين", "spec": "chest", "sub": "حساسية وصدر", "area": "dokki", "time": 0, "addr": "6 ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w62", "name": "د. محمد وفاء زكريا", "spec": "chest", "sub": "حساسية وصدر", "area": "dokki", "time": 0, "addr": "108 ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w63", "name": "د. حسام محمود حسنين", "spec": "chest", "sub": "حساسية وصدر", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w64", "name": "د. أحمد الرافعي", "spec": "chest", "sub": "حساسية وصدر", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w65", "name": "د. عمرو عبد العظيم", "spec": "chest", "sub": "صدر", "area": "dokki", "time": 0, "addr": "23 ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w66", "name": "د. أحمد رجب", "spec": "chest", "sub": "صدر", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w67", "name": "د. محمد أنور سليمان", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "ش الدقي", "phone": "01099862673", "note": "", "web": true, "kind": "clinic"}, {"id": "w68", "name": "د. معتز فرج", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "ش مصدق", "phone": "01001133644", "note": "", "web": true, "kind": "clinic"}, {"id": "w69", "name": "د. أيمن ربيع عبد القادر", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w70", "name": "د. أحمد السبعاوي", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w71", "name": "د. محمد صفيان", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "12 ش الدقي، أعلى مكتبة سمير وعلي، الدور 8", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w72", "name": "د. مجدي محمد عابدين", "spec": "int", "sub": "باطنة وقلب وسكر", "area": "dokki", "time": 0, "addr": "ش التحرير، أمام مترو البحوث (عيادات شريان الحياة)", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w73", "name": "د. أحمد دويك", "spec": "int", "sub": "باطنة وسكر وغدد", "area": "dokki", "time": 0, "addr": "ش ميشيل باخوم متفرع من ش نادي الصيد", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w74", "name": "د. باسم جمال", "spec": "int", "sub": "باطنة وكلى وسكر", "area": "dokki", "time": 0, "addr": "ش التحرير، أمام مترو البحوث", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w75", "name": "د. سالم حامد", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "ش التحرير", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w76", "name": "د. إيهاب عميرة", "spec": "int", "sub": "باطنة", "area": "dokki", "time": 0, "addr": "ش التحرير ناصية سليمان جوهر، ميدان الدقي", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w77", "name": "د. سامح سامي عبد العزيز", "spec": "int", "sub": "باطنة وسكر وجهاز هضمي", "area": "dokki", "time": 870, "addr": "", "phone": "", "note": "موقع الحجز كاتب من 2:30 م", "web": true, "kind": "clinic"}, {"id": "w78", "name": "د. محمود السيسي", "spec": "int", "sub": "باطنة وسكر وغدد", "area": "dokki", "time": 960, "addr": "ش مصدق", "phone": "", "note": "موقع الحجز كاتب من 4 م", "web": true, "kind": "clinic"}, {"id": "w79", "name": "د. أحمد سيد", "spec": "int", "sub": "باطنة وجهاز هضمي وسكر", "area": "dokki", "time": 0, "addr": "عيادات الأمل، ش داير الناحية", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w80", "name": "د. أحمد الشبراوي", "spec": "int", "sub": "باطنة", "area": "mohandessin", "time": 0, "addr": "ش الغريب", "phone": "01223730654", "note": "", "web": true, "kind": "clinic"}, {"id": "w81", "name": "د. رفيق رشاد", "spec": "int", "sub": "باطنة", "area": "mohandessin", "time": 0, "addr": "14 ش سوريا", "phone": "0233366302", "note": "", "web": true, "kind": "clinic"}, {"id": "w82", "name": "د. محمد عبد السلام", "spec": "int", "sub": "باطنة وجهاز هضمي وكبد", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w83", "name": "د. هشام عبد الحميد", "spec": "int", "sub": "باطنة وجهاز هضمي — مستشفى العجوزة", "area": "mohandessin", "time": 0, "addr": "ش مكة تقاطع محيي الدين أبو العز (تكنو كلينك)", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w84", "name": "د. عماد بركات", "spec": "int", "sub": "استشاري باطنة", "area": "mohandessin", "time": 0, "addr": "ش عبد المنعم رياض", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w85", "name": "د. محمد سعد", "spec": "int", "sub": "باطنة", "area": "mohandessin", "time": 0, "addr": "ش الغريب", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w86", "name": "د. محمود سامي حسن", "spec": "int", "sub": "باطنة وسكر وجهاز هضمي", "area": "mohandessin", "time": 0, "addr": "ش مصدق تقاطع محيي الدين أبو العز", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w87", "name": "د. جعفر رجب", "spec": "int", "sub": "باطنة وجهاز هضمي", "area": "mohandessin", "time": 0, "addr": "ش البطل أحمد عبد العزيز", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w88", "name": "د. أحمد العشري", "spec": "int", "sub": "باطنة", "area": "mohandessin", "time": 0, "addr": "ش جامعة الدول، أعلى سوبر ماركت مترو", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w89", "name": "د. مصطفى المحمدي", "spec": "int", "sub": "باطنة وقلب", "area": "mohandessin", "time": 0, "addr": "ش مكة تقاطع محيي الدين أبو العز (تكنو كلينك)", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w90", "name": "د. علاء هاشم", "spec": "int", "sub": "باطنة وغدد", "area": "mohandessin", "time": 0, "addr": "تكنو كلينك", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w91", "name": "د. شريف عباس", "spec": "int", "sub": "باطنة وكبد وجهاز هضمي", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w92", "name": "د. عبد المجيد محفوظ قاسم", "spec": "int", "sub": "أستاذ باطنة وكبد", "area": "mohandessin", "time": 0, "addr": "", "phone": "", "note": "", "web": true, "kind": "clinic"}, {"id": "w93", "name": "د. محمد إسماعيل إبراهيم", "spec": "int", "sub": "باطنة وصدر", "area": "mohandessin", "time": 0, "addr": "25 ش مكة تقاطع محيي الدين أبو العز", "phone": "01009450728", "note": "السبت والتلات من 8 لـ 10 م", "web": true, "kind": "clinic"}, {"id": "h0", "kind": "hosp", "name": "مستشفى الأطفال التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "24 ش الفرات متفرع من ش جامعة الدول، جنب مطعم أبو عادل", "phone": "0237495030", "note": ""}, {"id": "h1", "kind": "hosp", "name": "مستشفى الصفا (د. سمير طلعت)", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "40 ش العراق متفرع من ش شهاب", "phone": "0233361010", "note": ""}, {"id": "h2", "kind": "hosp", "name": "مستشفى القاهرة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "24 ش الأعناب", "phone": "0233373270", "note": ""}, {"id": "h3", "kind": "hosp", "name": "مستشفى المحروسة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "7 ش حسين الجيزاوي متفرع من ش أحمد عرابي", "phone": "0233456822", "note": ""}, {"id": "h4", "kind": "hosp", "name": "مستشفى المدينة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "85 ش أحمد عرابي", "phone": "0233473940", "note": ""}, {"id": "h5", "kind": "hosp", "name": "مستشفى المروة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "3 ش السودان، جنب مترو البحوث", "phone": "0237494328", "note": ""}, {"id": "h6", "kind": "hosp", "name": "مستشفى السودان", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "397 ش السودان، أمام أبراج الشرطة", "phone": "0233475425", "note": ""}, {"id": "h7", "kind": "hosp", "name": "مستشفى الشرق", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "40 ش الرشيد", "phone": "0233470791", "note": ""}, {"id": "h8", "kind": "hosp", "name": "مستشفى الزمالك", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "5 ش المحروسة", "phone": "0233470131", "note": ""}, {"id": "h9", "kind": "hosp", "name": "مستشفى السلام — المهندسين", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "3 ش سوريا", "phone": "0233029091", "note": ""}, {"id": "h10", "kind": "hosp", "name": "مستشفى الإعلام التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "272 ش السودان", "phone": "0233458509", "note": ""}, {"id": "h11", "kind": "hosp", "name": "مستشفى الرسالة التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "22 ش الفواكه، خلف مسجد مصطفى محمود", "phone": "0237603914", "note": ""}, {"id": "h12", "kind": "hosp", "name": "مستشفى ابن النفيس", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "8 أ ش النبوي المهندس", "phone": "0233048122", "note": ""}, {"id": "h13", "kind": "hosp", "name": "مستشفى الجولف التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "30 ش الإسراء", "phone": "", "note": ""}, {"id": "h14", "kind": "hosp", "name": "مستشفى الأمل", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "25 ش فوزي رماح", "phone": "16271", "note": ""}, {"id": "h15", "kind": "hosp", "name": "مستشفى الفرات التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "16 ش أحمد سوكارنو متفرع من ش السودان", "phone": "", "note": ""}, {"id": "h16", "kind": "hosp", "name": "مستشفى الأمم", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "3 ش البطل أحمد عبد العزيز", "phone": "", "note": ""}, {"id": "h17", "kind": "hosp", "name": "مستشفى الرضا التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "103 ش العلمين", "phone": "01001705332", "note": ""}, {"id": "h18", "kind": "hosp", "name": "مستشفى الواحة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "11 ش علي السيد، ش أحمد عرابي", "phone": "", "note": ""}, {"id": "h19", "kind": "hosp", "name": "مستشفى بدراوي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "39 ش دمشق", "phone": "0237490018", "note": ""}, {"id": "h20", "kind": "hosp", "name": "برج الأطباء التخصصي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "55 ش عبد المنعم رياض", "phone": "", "note": ""}, {"id": "h21", "kind": "hosp", "name": "مستشفى الشرطة بالعجوزة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "العجوزة", "phone": "", "note": "في العجوزة جنب المهندسين"}, {"id": "h22", "kind": "hosp", "name": "مستشفى مصر الدولي", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "12 ش السرايا، ميدان فيني", "phone": "", "note": ""}, {"id": "h23", "kind": "hosp", "name": "مستشفى الدقي التخصصي", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "ش التحرير", "phone": "", "note": ""}, {"id": "h24", "kind": "hosp", "name": "مستشفى الكاتب", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "ميدان فيني", "phone": "0233353140", "note": ""}, {"id": "h25", "kind": "hosp", "name": "مستشفى 6 أكتوبر للتأمين الصحي", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "5 ش الموسيقار علي إسماعيل متفرع من ش التحرير، جنب البنك الأهلي", "phone": "", "note": "حكومي"}, {"id": "h26", "kind": "hosp", "name": "مستشفى أم الأطباء", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "13 ش صالح سليم عكاشة", "phone": "", "note": ""}, {"id": "h27", "kind": "hosp", "name": "مستشفى أحمد شفيق", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "ش محيي الدين أبو العز متفرع من ش التحرير", "phone": "", "note": ""}, {"id": "h28", "kind": "hosp", "name": "مستشفى بدران", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "ش الأحرار", "phone": "", "note": ""}, {"id": "h29", "kind": "hosp", "name": "مستشفى عمر بن الخطاب", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "24 ش عمر بن الخطاب، جنب نادي الصيد", "phone": "", "note": ""}, {"id": "h30", "kind": "hosp", "name": "مستشفى الصفا — فرع الدقي", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "3 ش أحمد البرعي", "phone": "", "note": ""}, {"id": "p0", "kind": "pharm", "name": "صيدليات مصر — لبنان", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "25 ش لبنان تقاطع ش شهاب", "phone": "0237483802", "note": ""}, {"id": "p1", "kind": "pharm", "name": "صيدليات مصر — البطل", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "29 ش البطل أحمد عبد العزيز", "phone": "0233458242", "note": ""}, {"id": "p2", "kind": "pharm", "name": "صيدليات مصر — سفنكس", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "1 ش أحمد عرابي، ميدان سفنكس", "phone": "19110", "note": ""}, {"id": "p3", "kind": "pharm", "name": "صيدليات الجامعة العربية", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "7 و 8 ش جامعة الدول العربية", "phone": "0237486381", "note": ""}, {"id": "p4", "kind": "pharm", "name": "صيدلية د. محمود (الجامعة العربية)", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "35 ش عدن، برج الصفا الطبي", "phone": "01017040401", "note": ""}, {"id": "p5", "kind": "pharm", "name": "صيدليات رشدي — البطل 3", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "3 ش البطل أحمد عبد العزيز", "phone": "0233042201", "note": ""}, {"id": "p6", "kind": "pharm", "name": "صيدليات رشدي — البطل 31", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "31 ش البطل أحمد عبد العزيز", "phone": "0233033342", "note": ""}, {"id": "p7", "kind": "pharm", "name": "صيدليات رشدي — جامعة الدول", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "9 ش جامعة الدول العربية", "phone": "0233054562", "note": ""}, {"id": "p8", "kind": "pharm", "name": "صيدليات رشدي — لبنان", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "58 ش لبنان", "phone": "0233453913", "note": ""}, {"id": "p9", "kind": "pharm", "name": "صيدليات رشدي — محيي الدين", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "124-126 ش محيي الدين أبو العز", "phone": "0233367482", "note": ""}, {"id": "p10", "kind": "pharm", "name": "صيدلية نورماندي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "39 ش الحجاز", "phone": "19669", "note": ""}, {"id": "p11", "kind": "pharm", "name": "صيدليات عز الدين — شهاب", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "45 ش شهاب", "phone": "16097", "note": ""}, {"id": "p12", "kind": "pharm", "name": "صيدليات حلمي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "ش جامعة الدول العربية", "phone": "16442", "note": ""}, {"id": "p13", "kind": "pharm", "name": "صيدليات فودة", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "59/61 ش جامعة الدول، جنب مقلة العروبة", "phone": "19395", "note": ""}, {"id": "p14", "kind": "pharm", "name": "صيدلية الإسراء", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "51 ش لبنان", "phone": "0233046378", "note": ""}, {"id": "p15", "kind": "pharm", "name": "صيدليات النادي", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "40 ش الفلاح، ميدان لبنان", "phone": "0233471655", "note": ""}, {"id": "p16", "kind": "pharm", "name": "فارماسي وان", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "14 ش سوريا", "phone": "0233388110", "note": ""}, {"id": "p17", "kind": "pharm", "name": "صيدلية منير نصيف", "spec": "", "sub": "", "area": "mohandessin", "time": 0, "addr": "4 ش شهاب", "phone": "01204492093", "note": ""}, {"id": "p18", "kind": "pharm", "name": "صيدليات مصر — التحرير 20", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "20 ش التحرير", "phone": "0237626071", "note": ""}, {"id": "p19", "kind": "pharm", "name": "صيدليات مصر — التحرير 118", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "118 ش التحرير", "phone": "0237613300", "note": ""}, {"id": "p20", "kind": "pharm", "name": "صيدليات مصر — الأعناب", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "9 ش الأعناب", "phone": "0233377708", "note": ""}, {"id": "p21", "kind": "pharm", "name": "صيدليات مصر — محيي الدين", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "40 ش محيي الدين أبو العز", "phone": "", "note": ""}, {"id": "p22", "kind": "pharm", "name": "صيدليات رشدي — سليمان جوهر", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "41 ميدان سليمان جوهر", "phone": "0233359424", "note": ""}, {"id": "p23", "kind": "pharm", "name": "صيدليات رشدي — التحرير 117", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "117 ش التحرير", "phone": "0237485521", "note": ""}, {"id": "p24", "kind": "pharm", "name": "صيدليات رشدي — التحرير 148", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "148 ش التحرير", "phone": "0237600883", "note": ""}, {"id": "p25", "kind": "pharm", "name": "صيدليات عز الدين — مصدق", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "47 ش مصدق", "phone": "0233365156", "note": ""}, {"id": "p26", "kind": "pharm", "name": "صيدليات عز الدين — محيي الدين", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "21 ش محيي الدين أبو العز", "phone": "0233353777", "note": ""}, {"id": "p27", "kind": "pharm", "name": "صيدليات أبو زيادة (صيدلية نهال)", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "31 ش المساحة", "phone": "0233351460", "note": ""}, {"id": "p28", "kind": "pharm", "name": "صيدليات الجامعة العربية — بدران", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "ش الأحرار، فرع مستشفى بدران", "phone": "0233378823", "note": ""}, {"id": "p29", "kind": "pharm", "name": "صيدليات الأجزخانة", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "12 ش التحرير", "phone": "0233352605", "note": ""}, {"id": "p30", "kind": "pharm", "name": "صيدلية المجد", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "1 ش النهضة، ميدان الدقي", "phone": "01117771391", "note": ""}, {"id": "p31", "kind": "pharm", "name": "صيدليات جراند", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "92 ش التحرير، برج ساريدار الطبي", "phone": "01004747674", "note": ""}, {"id": "p32", "kind": "pharm", "name": "صيدليات حجر", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "12 ش مصدق", "phone": "0233383607", "note": ""}, {"id": "p33", "kind": "pharm", "name": "صيدليات علاء شحاتة", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "10 ش إيران", "phone": "0233363335", "note": ""}, {"id": "p34", "kind": "pharm", "name": "صيدليات مها", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "39 ش ميشيل باخوم", "phone": "0233367172", "note": ""}, {"id": "p35", "kind": "pharm", "name": "أجزخانة العراقي", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "4 ش إلهامي الكرداني من ش مصدق", "phone": "0233358941", "note": ""}, {"id": "p36", "kind": "pharm", "name": "صيدليات الإيمدج", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "31 ش وزارة الزراعة", "phone": "0233353456", "note": ""}, {"id": "p37", "kind": "pharm", "name": "صيدليات الليثي — التحرير 131", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "131 ش التحرير", "phone": "0233382180", "note": ""}, {"id": "p38", "kind": "pharm", "name": "صيدليات الليثي — التحرير والسودان", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "2 ش التحرير تقاطع ش السودان", "phone": "0233359012", "note": ""}, {"id": "p39", "kind": "pharm", "name": "صيدلية طيبة الحديثة", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "16 ميدان المساحة", "phone": "0237602588", "note": ""}, {"id": "p40", "kind": "pharm", "name": "صيدلية عمان", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "56 ش عمان", "phone": "0237492889", "note": ""}, {"id": "p41", "kind": "pharm", "name": "صيدلية قنديل", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "41 ش إيران", "phone": "", "note": ""}, {"id": "p42", "kind": "pharm", "name": "صيدلية أربيا", "spec": "", "sub": "", "area": "dokki", "time": 0, "addr": "7 ش السبكي متفرع من ش الدقي", "phone": "0237487638", "note": ""}], "at": 1796591048715}</script>
+<script type="application/json" id="data">{"v": 4, "doctors": [], "areas": ["الدقي", "المهندسين"], "week": {}, "at": 1796593359342}</script>
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const AREAS={dokki:'الدقي',mohandessin:'المهندسين'};
-const SPECS={ped:'أطفال',chest:'صدر',int:'باطنة'};
+const SPECS={ped:'أطفال',chest:'صدر',int:'باطنة',other:'تاني'};
 const ICON={
  hosp:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M10 14a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v29H10z"/><path d="M24 16v12M18 22h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path fill="#fff" d="M20 34h8v9h-8z"/><path fill="currentColor" opacity=".45" d="M5 43h38v3H5z"/></svg>',
  pharm:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M18 5h12v13h13v12H30v13H18V30H5V18h13z"/><path fill="#fff" opacity=".35" d="M18 5h12v4H18z"/></svg>',
  clinic:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="9" fill="currentColor"/><path fill="currentColor" d="M7 44c0-10 7.6-17 17-17s17 7 17 17z"/><path d="M24 31v8M20 35h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'};
-const KINDS={hosp:{t:'المستشفيات',one:'مستشفى',add:'+ مستشفى جديدة',sub:'زيارات الصبح'},pharm:{t:'الصيدليات',one:'صيدلية',add:'+ صيدلية جديدة',sub:'على مدار اليوم'},clinic:{t:'العيادات',one:'دكتور',add:'+ دكتور جديد',sub:'أطفال · صدر · باطنة'}};
+const KINDS={hosp:{t:'المستشفيات',one:'مستشفى',add:'+ مستشفى جديدة'},pharm:{t:'الصيدليات',one:'صيدلية',add:'+ صيدلية جديدة'},clinic:{t:'العيادات',one:'دكتور',add:'+ دكتور جديد'}};
 const KORDER=['hosp','pharm','clinic'];
 const DAYN=['الحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+const WEEK=[6,0,1,2,3,4,5];
 const TIMES=[];for(let m=480;m<=1320;m+=30)TIMES.push(m);
 const ALLT=[...TIMES,0];
 const lbl=m=>{if(!m)return 'مش معروف';const h=Math.floor(m/60),hh=h>12?h-12:h;return hh+(m%60?' ونص':'')};
@@ -292,19 +301,19 @@ const short=s=>{if(!s)return '';const d=parse(s);return d.getDate()+'/'+(d.getMo
 const dname=s=>DAYN[parse(s).getDay()];
 const since=s=>s?Math.round((parse(today())-parse(s))/864e5):null;
 const weekStart=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+1)%7));return iso(d)};
-const kindOf=d=>KINDS[d.kind]?d.kind:'clinic';
-const mapUrl=d=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([d.name,d.addr,AREAS[d.area],'الجيزة'].filter(Boolean).join(' '));
-const KEY='docs-v3';
+const hasGps=d=>typeof d.lat==='number'&&typeof d.lng==='number';
+const placeQ=d=>hasGps(d)?d.lat.toFixed(6)+','+d.lng.toFixed(6):[d.name,d.addr,d.area,'مصر'].filter(Boolean).join(' ');
+const mapUrl=d=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(placeQ(d));
+const routeUrl=ds=>{const s=ds.slice(0,10).map(placeQ);if(!s.length)return '#';const dest=s.pop();return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(dest)+(s.length?'&waypoints='+s.map(encodeURIComponent).join('%7C'):'')};
+const KEY='visits-v4';
 let st;try{st=JSON.parse($('data').textContent)}catch(e){st={doctors:[]}}
 try{const loc=JSON.parse(localStorage.getItem(KEY)||'null');if(loc&&loc.at>(st.at||0))st=loc}catch(e){}
-const fix=s=>{if(typeof s!=='string'||!s)return s;const m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?m[1]+'-'+p2(m[2])+'-'+p2(m[3]):s};
-for(const d of st.doctors){d.kind=kindOf(d);for(const k of ['visited','sym','pul','symPrev','pulPrev','last','lastPrev','remind'])if(d[k])d[k]=fix(d[k]);if(d.visited&&(!d.last||d.visited>d.last))d.last=d.visited}
-st.cfg=Object.assign({per:10,perH:2,perP:4,days:[6,0,1,2,3,4],spec:'all',stale:14},st.cfg||{});
+st.doctors=st.doctors||[];st.areas=st.areas&&st.areas.length?st.areas:['الدقي','المهندسين'];st.week=st.week||{};
 let kind='clinic',area='all',spec='all',time='all',tab='home',art=null,timer=null;
-$('fTime').innerHTML=ALLT.map(m=>`<option value="${m}">${m?lbl(m)+' ('+clk(m)+')':'مش معروف لسه'}</option>`).join('');
-$('cPer').innerHTML=[0,4,6,8,10,12,14,16,20].map(n=>`<option>${n}</option>`).join('');
-$('cPerH').innerHTML=[0,1,2,3,4].map(n=>`<option>${n}</option>`).join('');
-$('cPerP').innerHTML=[0,2,3,4,5,6,8].map(n=>`<option>${n}</option>`).join('');
+let trip=(()=>{try{return JSON.parse(localStorage.getItem('trip-v1')||'null')}catch(e){return null}})()||{area:st.areas[0],from:780,to:960,show:false};
+
+const tOpts=(sel,withUnk)=>(withUnk?ALLT:TIMES).map(m=>`<option value="${m}" ${m===sel?'selected':''}>${m?clk(m):'مش معروف لسه'}</option>`).join('');
+const aOpts=(sel,extra)=>st.areas.map(a=>`<option ${a===sel?'selected':''}>${esc(a)}</option>`).join('')+(extra||'');
 
 function save(){
   st.at=Date.now();
@@ -322,163 +331,156 @@ const dueRem=d=>d.remind&&d.remind<=today();
 function setVisited(d,on){const T=today();
   if(on){if(d.visited!==T){d.lastPrev=d.last||'';d.visited=T;d.last=T}if(d.remind&&d.remind<=T){delete d.remind;delete d.remindNote}}
   else{d.visited='';d.last=d.lastPrev||'';delete d.lastPrev}}
+// places that fit an area + time window, ordered by time then kind
+function fits(ar,from,to){const L=st.doctors.filter(d=>d.area===ar);
+  const inW=L.filter(d=>d.time&&d.time>=from&&d.time<=to).sort((a,b)=>a.time-b.time||KORDER.indexOf(a.kind)-KORDER.indexOf(b.kind));
+  const unk=L.filter(d=>!d.time).sort((a,b)=>KORDER.indexOf(a.kind)-KORDER.indexOf(b.kind));
+  return {inW,unk}}
 
 function render(){
-  const D=st.doctors,t=today();
-  const planToday=(st.plan?.days||[]).find(x=>x.date===t);
-  const due=D.filter(dueRem).length;
+  const D=st.doctors,t=today(),due=D.filter(dueRem).length;
   $('stats').innerHTML=`<div class="stat"><b>${D.length}</b>مكان</div><div class="stat"><b>${D.filter(d=>d.visited===t).length}</b>زيارة النهارده</div><div class="stat"><b>${D.filter(d=>d.sym===t).length}</b>سيمبيكورت</div><div class="stat"><b>${D.filter(d=>d.pul===t).length}</b>بلميكورت</div>`;
   $('remTab').innerHTML='التذكيرات'+(due?`<i>${due}</i>`:'');
   const topTab=tab==='list'?'home':tab;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===topTab));
   $('vHome').hidden=tab!=='home';$('vList').hidden=tab!=='list';$('bar').hidden=tab!=='list';$('vPlan').hidden=tab!=='plan';$('vRem').hidden=tab!=='rem';
-  $('addBtn').hidden=tab!=='list';$('addBtn').textContent=KINDS[kind].add;
-  const bits=[];if(planToday){const left=planToday.ids.filter(id=>byId(id)&&byId(id).visited!==t).length;bits.push(`النهارده في الخطة ${left} زيارة (${AREAS[planToday.area]})`)}if(due)bits.push(`${due} تذكير مستني`);
-  $('todayBanner').hidden=!bits.length||tab==='plan'||tab==='rem';$('todayBanner').textContent=bits.join(' · ')+' ←';
+  $('addBtn').hidden=!(tab==='list'||tab==='home');$('addBtn').textContent=tab==='list'?KINDS[kind].add:'+ إضافة مكان';
+  const w=st.week[new Date().getDay()],bits=[];
+  if(w&&w.area){const n=fits(w.area,w.from,w.to).inW.filter(d=>d.visited!==t).length;bits.push(`النهارده ${w.area} من ${clk(w.from)} لـ ${clk(w.to)}: ${n} زيارة`)}
+  if(due)bits.push(`${due} تذكير مستني`);
+  $('todayBanner').hidden=!bits.length||tab!=='home';$('todayBanner').textContent=bits.join(' · ')+' ←';
   if(tab==='home')renderHome();else if(tab==='list')renderList();else if(tab==='plan')renderPlan();else renderRem();
 }
 function renderHome(){const D=st.doctors,t=today();
-  $('tiles').innerHTML=KORDER.map(k=>{const L=D.filter(d=>d.kind===k);const dk=L.filter(d=>d.area==='dokki').length;
-    return `<button class="tile k-${k}" data-kind="${k}"><span class="ic">${ICON[k]}</span><span><b>${KINDS[k].t}</b><span>${L.length} · الدقي ${dk} · المهندسين ${L.length-dk}</span><span>${KINDS[k].sub}${L.filter(d=>d.visited===t).length?' · اتزار النهارده '+L.filter(d=>d.visited===t).length:''}</span></span><span class="go">‹</span></button>`}).join('')}
+  if(!st.areas.includes(trip.area))trip.area=st.areas[0];
+  $('tArea').innerHTML=aOpts(trip.area);$('tFrom').innerHTML=tOpts(trip.from);$('tTo').innerHTML=tOpts(trip.to);
+  $('tripOut').innerHTML=trip.show?routeBox(`${trip.area} — من ${clk(trip.from)} لـ ${clk(trip.to)}`,fits(trip.area,trip.from,trip.to),null):'';
+  $('tiles').innerHTML=KORDER.map(k=>{const L=D.filter(d=>d.kind===k);const v=L.filter(d=>d.visited===t).length;
+    return `<button class="tile k-${k}" data-kind="${k}"><span class="ic">${ICON[k]}</span><span><b>${KINDS[k].t}</b><span>${L.length?L.length+' مكان':'فاضية — ضيف أول واحد'}${v?' · اتزار النهارده '+v:''}</span></span><span class="go">‹</span></button>`}).join('')}
+function routeBox(title,{inW,unk},day){const t=today();
+  const row=d=>prow(d,{done:day?(d.last&&d.last>=day):d.visited===t,btns:`<a class="pin ic k-${d.kind}${hasGps(d)?'':' nogps'}" href="${mapUrl(d)}" target="_blank" rel="noopener" aria-label="لوكيشن">${ICON[d.kind]}</a>${!day||day===t?`<button class="v" data-v="${esc(d.id)}" aria-pressed="${d.visited===t}">${d.visited===t?'✓':'اتزار'}</button>`:''}`});
+  return `<section class="day${day===t?' today':''}">${title?`<div class="dh"><b>${esc(title)}</b><span>${inW.length} زيارة في الوقت ده</span></div>`:''}${inW.length?inW.map(row).join('')+`<a class="route" href="${routeUrl(inW.filter(d=>d.visited!==t))}" target="_blank" rel="noopener">افتح خط السير على جوجل مابس</a>`:`<div class="empty" style="padding:18px">مفيش أماكن متسجلة في المنطقة دي ميعادها في الوقت ده</div>`}${unk.length?`<details class="more"><summary>${unk.length} مكان في نفس المنطقة ميعادهم مش متحدد</summary>${unk.map(row).join('')}</details>`:''}</section>`}
 function renderList(){
   const D=st.doctors.filter(d=>d.kind===kind),t=today(),isC=kind==='clinic';
   $('secTitle').textContent=KINDS[kind].t;
-  $('srcNote').textContent=isC?'القايمة متجمعة من مواقع حجز الدكاترة (إكشف، فيزيتا، ودلائل طبية). العناوين ممكن تكون اتغيرت، والمواعيد أغلبها «مش معروف» — كل ما تعرفي ميعاد دكتور دوسي «تعديل» وحطيه.':kind==='hosp'?'المستشفيات من دليل مستشفيات محافظة الجيزة ودلائل تانية. حطي لكل مستشفى ميعاد زيارتك الصبح من «تعديل».':'الصيدليات من دلائل صيدليات الدقي والمهندسين — بعض البيانات قديمة، فاتأكدي من العنوان. الأيقونة اللي على يمين كل مكان بتفتح اللوكيشن.';
   const okA=d=>area==='all'||d.area===area, okS=d=>!isC||spec==='all'||d.spec===spec;
   const base=D.filter(d=>okA(d)&&okS(d));
-  $('seg').innerHTML=[['all','الكل'],['dokki','الدقي'],['mohandessin','المهندسين']].map(([k,n])=>`<button data-a="${k}" aria-pressed="${area===k}">${n} <small>(${D.filter(d=>(k==='all'||d.area===k)&&okS(d)).length})</small></button>`).join('');
+  const ars=[...new Set([...st.areas,...D.map(d=>d.area)])];
+  $('areas').innerHTML=[['all','كل المناطق'],...ars.map(a=>[a,a])].map(([k,n])=>`<button data-a="${esc(k)}" aria-pressed="${area===k}">${esc(n)} · ${D.filter(d=>(k==='all'||d.area===k)&&okS(d)).length}</button>`).join('');
   $('specs').hidden=!isC;
-  $('specs').innerHTML=isC?[['all','كل التخصصات'],['ped','أطفال'],['chest','صدر'],['int','باطنة']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${spec===k}">${n} · ${D.filter(d=>okA(d)&&(k==='all'||d.spec===k)).length}</button>`).join(''):'';
-  $('times').innerHTML=`<button data-t="all" aria-pressed="${time==='all'}">كل المواعيد</button>`+ALLT.map(m=>{const n=base.filter(d=>(d.time||0)===m).length;return n||time===m?`<button data-t="${m}" aria-pressed="${time===m}">${lbl(m)}${m&&m<720?' ص':''} · ${n}</button>`:''}).join('');
+  $('specs').innerHTML=isC?[['all','كل التخصصات'],...Object.entries(SPECS)].map(([k,n])=>`<button data-s="${k}" aria-pressed="${spec===k}">${n} · ${D.filter(d=>okA(d)&&(k==='all'||d.spec===k)).length}</button>`).join(''):'';
+  $('times').innerHTML=`<button data-t="all" aria-pressed="${time==='all'}">كل المواعيد</button>`+ALLT.map(m=>{const n=base.filter(d=>(d.time||0)===m).length;return n||time===m?`<button data-t="${m}" aria-pressed="${time===m}">${m?clk(m):'مش معروف'} · ${n}</button>`:''}).join('');
   const q=$('q').value.trim(),hide=$('hideDone').checked;
   const list=base.filter(d=>(time==='all'||(d.time||0)===time)&&(!hide||d.visited!==t)&&(!q||[d.name,d.sub,d.addr,d.note].join(' ').includes(q)));
-  if(!list.length){$('list').innerHTML=`<div class="empty">${D.length?'مفيش حاجة بالفلتر ده':'لسه فاضية. دوسي الزرار اللي تحت عشان تضيفي.'}</div>`;return}
-  const groups=ALLT.map(m=>[m,list.filter(d=>(d.time||0)===m).sort((a,b)=>a.area.localeCompare(b.area)||(a.spec||'').localeCompare(b.spec||'')||a.name.localeCompare(b.name,'ar'))]).filter(g=>g[1].length);
+  if(!list.length){$('list').innerHTML=`<div class="empty">${D.length?'مفيش حاجة بالفلتر ده':'لسه فاضية. دوس «'+KINDS[kind].add.replace('+ ','')+'» تحت، وأنت في المكان دوس «احفظ اللوكيشن».'}</div>`;return}
+  const groups=ALLT.map(m=>[m,list.filter(d=>(d.time||0)===m).sort((a,b)=>a.area.localeCompare(b.area,'ar')||a.name.localeCompare(b.name,'ar'))]).filter(g=>g[1].length);
   $('list').innerHTML=groups.map(([m,ds])=>`<section class="slot"><div class="hr">${m?`<b>${lbl(m).split(' ')[0]}</b><span>${m%60?'ونص · ':''}${clk(m)}</span>`:`<b class="unk">مش معروف</b><span>${ds.length}</span>`}</div><div class="cards">${ds.map(card).join('')}</div></section>`).join('');
 }
 function remLine(d){if(!d.remind)return '';const n=since(d.remind);const w=n>0?`متأخر ${n} يوم`:n===0?'النهارده':`${dname(d.remind)} ${short(d.remind)}`;return `<div class="rem">تذكير: ${w}${d.remindNote?' — '+esc(d.remindNote):''}</div>`}
 function card(d){const t=today(),v=d.visited===t,id=esc(d.id),k=d.kind;
   const pb=(f,cls,name)=>`<button class="${cls}" data-p="${f}" data-id="${id}" aria-pressed="${d[f]===t}">${d[f]===t?'✓ ':''}${name}<small>${d[f]?(d[f]===t?'اتعرض النهارده':'آخر مرة '+short(d[f])):'لسه ماتعرضش'}</small></button>`;
   const lv=d.last&&d.last!==t?`<div class="meta">آخر زيارة: ${dname(d.last)} ${short(d.last)}</div>`:'';
-  const tags=`<span class="tag ${d.area}">${AREAS[d.area]}</span>${k==='clinic'&&SPECS[d.spec]?`<span class="tag sp">${SPECS[d.spec]}</span>`:''}`;
-  return `<article class="doc k-${k}${v?' done':''}"><div class="top"><div class="who"><a class="pin ic" href="${mapUrl(d)}" target="_blank" rel="noopener" aria-label="لوكيشن ${esc(d.name)}">${ICON[k]}<i>لوكيشن</i></a><div><h3>${esc(d.name)}</h3>${d.sub?`<div class="meta">${esc(d.sub)}</div>`:''}${d.addr?`<div class="meta">${esc(d.addr)}</div>`:''}${lv}</div></div><div class="tags">${tags}</div></div>${remLine(d)}${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="prods">${pb('sym','sy','سيمبيكورت')}${pb('pul','pu','بلميكورت')}</div><div class="acts"><button class="v" data-v="${id}" aria-pressed="${v}">${v?'✓ اتزار':'اتزار'}</button><button data-r="${id}">فكّريني</button>${d.phone?`<a href="tel:${esc(d.phone.replace(/[^\d+]/g,''))}">اتصال ${esc(d.phone)}</a>`:''}<a href="${mapUrl(d)}" target="_blank" rel="noopener">الخريطة</a><button data-e="${id}">تعديل</button><button class="x" data-x="${id}">امسح</button></div></article>`}
+  return `<article class="doc k-${k}${v?' done':''}"><div class="top"><div class="who"><a class="pin ic${hasGps(d)?'':' nogps'}" href="${mapUrl(d)}" target="_blank" rel="noopener" aria-label="لوكيشن ${esc(d.name)}">${ICON[k]}<i>${hasGps(d)?'لوكيشن':'بالعنوان'}</i></a><div><h3>${esc(d.name)}</h3>${d.addr?`<div class="meta">${esc(d.addr)}</div>`:''}${lv}</div></div><div class="tags"><span class="tag">${esc(d.area)}</span>${k==='clinic'&&SPECS[d.spec]?`<span class="tag sp">${SPECS[d.spec]}</span>`:''}</div></div>${remLine(d)}${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="prods">${pb('sym','sy','سيمبيكورت')}${pb('pul','pu','بلميكورت')}</div><div class="acts"><button class="v" data-v="${id}" aria-pressed="${v}">${v?'✓ اتزار':'اتزار'}</button><button data-r="${id}">فكّرني</button>${d.phone?`<a href="tel:${esc(d.phone.replace(/[^\d+]/g,''))}">اتصال ${esc(d.phone)}</a>`:''}<button data-e="${id}">تعديل</button><button class="x" data-x="${id}">امسح</button></div></article>`}
+function prow(d,o){return `<div class="pr k-${d.kind}${o.done?' done':''}"><div class="t${d.time?'':' u'}">${d.time?clk(d.time):'مش معروف'}</div><div class="n"><span class="k"></span>${esc(d.name)}<small>${KINDS[d.kind].one}${d.kind==='clinic'&&SPECS[d.spec]?' '+SPECS[d.spec]:''}${o.area?' · '+esc(d.area):''} · ${esc(o.sub||d.addr||'')}</small></div><div class="b">${o.btns}</div></div>`}
 
-// ---- weekly plan ----
-function genPlan(){
-  const c=st.cfg,t=today(),ws=weekStart(t);
-  const keep=(st.plan&&st.plan.week===ws)?st.plan.days.filter(x=>x.date<t):[];
-  const used=new Set(keep.flatMap(x=>x.ids));
-  const dates=[];for(let i=0;i<7;i++){const s=addD(ws,i);if(s>=t&&c.days.includes(parse(s).getDay()))dates.push(s)}
-  if(!dates.length)return 'مفيش أيام شغل باقية في الأسبوع ده';
-  const per={hosp:c.perH,pharm:c.perP,clinic:c.per};
-  const pool=st.doctors.filter(d=>per[d.kind]>0&&(d.kind!=='clinic'||c.spec==='all'||d.spec===c.spec)&&!used.has(d.id)&&!(d.last&&d.last>=ws));
-  const prio=(d,day)=>[(d.remind&&d.remind<=day)?0:d.remind?1:2,d.last||'0000',(d.time?0:1)];
-  const cmp=(a,b)=>{for(let i=0;i<3;i++){if(a[i]<b[i])return -1;if(a[i]>b[i])return 1}return 0};
-  const q={};for(const a of ['dokki','mohandessin'])for(const k of KORDER)q[a+k]=pool.filter(d=>d.area===a&&d.kind===k);
-  const nd=pool.filter(d=>d.area==='dokki').length,nm=pool.length-nd,n=dates.length;
-  let kd=nd+nm?Math.round(n*nd/(nd+nm)):0;if(n>1&&nd&&!kd)kd=1;if(n>1&&nm&&kd===n)kd=n-1;if(!nm)kd=n;if(!nd)kd=0;
-  const first=(n-kd)>=kd?'mohandessin':'dokki';let cd=0,cm=0;
-  const days=dates.map((s,i)=>{let a;const wantD=kd-cd,wantM=(n-kd)-cm;
-    if(!wantD)a='mohandessin';else if(!wantM)a='dokki';else a=(i%2===0)===(first==='mohandessin')?'mohandessin':'dokki';
-    a==='dokki'?cd++:cm++;
-    const ids=[];for(const k of KORDER){const key=a+k;const cand=q[key].sort((x,y)=>cmp(prio(x,s),prio(y,s))).slice(0,per[k]);q[key]=q[key].filter(x=>!cand.includes(x));ids.push(...cand.sort((x,y)=>(x.time||9999)-(y.time||9999)).map(x=>x.id))}
-    return {date:s,area:a,ids}});
-  st.plan={week:ws,days:[...keep,...days]};save();return ''}
-function prow(d,extra){return `<div class="pr k-${d.kind}${extra.done?' done':''}"><div class="t${d.time?'':' u'}">${d.time?clk(d.time):'مش معروف'}</div><div class="n"><span class="k"></span>${esc(d.name)}<small>${KINDS[d.kind].one}${d.kind==='clinic'&&SPECS[d.spec]?' '+SPECS[d.spec]:''} · ${extra.area?AREAS[d.area]+' · ':''}${esc(extra.sub||d.addr||d.sub)}</small></div><div class="b">${extra.btns}</div></div>`}
-function renderPlan(){
-  const c=st.cfg,t=today();
-  $('cPer').value=c.per;$('cPerH').value=c.perH;$('cPerP').value=c.perP;$('cSpec').value=c.spec;
-  $('cDays').innerHTML=[6,0,1,2,3,4,5].map(i=>`<label><input type="checkbox" data-d="${i}" ${c.days.includes(i)?'checked':''}> ${DAYN[i]}</label>`).join('');
-  const P=st.plan,ws=weekStart(t);
-  $('planTitle').textContent='خطة الأسبوع — من السبت '+short(ws);
-  if(!P||P.week!==ws){$('plan').innerHTML=`<div class="empty">${P?'الخطة القديمة خلصت. ':''}دوسي «اعملي خطة الأسبوع» فوق.</div>`;$('genPlan').textContent='اعملي خطة الأسبوع';return}
-  $('genPlan').textContent='اعملي الخطة من جديد (من النهارده)';
-  $('plan').innerHTML=P.days.map(day=>{const ds=day.ids.map(byId).filter(Boolean);const done=ds.filter(d=>d.last&&d.last>=day.date).length;
-    const cnt=KORDER.map(k=>{const n=ds.filter(d=>d.kind===k).length;return n?n+' '+KINDS[k].t.replace('ال',''):''}).filter(Boolean).join(' + ');
-    return `<section class="day${day.date===t?' today':''}"><div class="dh"><b>${dname(day.date)} ${short(day.date)}</b><span>${AREAS[day.area]} · ${done}/${ds.length} اتزاروا</span></div>${ds.length?`<div class="pr"><div></div><div class="n"><small>${cnt}</small></div></div>`+ds.map(d=>{const v=d.visited===t,ok=d.last&&d.last>=day.date;
-      return prow(d,{done:ok,btns:`<a class="pin ic" style="width:40px;height:40px" href="${mapUrl(d)}" target="_blank" rel="noopener" aria-label="لوكيشن">${ICON[d.kind]}</a>${day.date===t?`<button class="v" data-v="${esc(d.id)}" aria-pressed="${v}">${v?'✓':'اتزار'}</button>`:''}<button data-unplan="${esc(d.id)}" data-day="${day.date}">شيل</button>`})}).join(''):'<div class="pr"><div></div><div class="n">مفيش زيارات لليوم ده</div></div>'}</section>`}).join('');
+// ---- weekly plan: each day = area + hours ----
+function renderPlan(){const t=today(),ws=weekStart(t);
+  $('plan').innerHTML=WEEK.map(wd=>{const date=addD(ws,(wd+1)%7),w=st.week[wd]||{};
+    const set=`<div class="dset" data-wd="${wd}"><select data-f="area"><option value="">مش شغال</option>${aOpts(w.area)}</select><select data-f="from" ${w.area?'':'disabled'}>${tOpts(w.from||780)}</select><select data-f="to" ${w.area?'':'disabled'}>${tOpts(w.to||960)}</select></div>`;
+    if(!w.area)return `<section class="day${date===t?' today':''}"><div class="dh"><b>${DAYN[wd]} ${short(date)}</b><span>إجازة / مش متحدد</span></div>${set}</section>`;
+    const f=fits(w.area,w.from,w.to),done=f.inW.filter(d=>d.last&&d.last>=date).length;
+    return `<section class="day${date===t?' today':''}"><div class="dh"><b>${DAYN[wd]} ${short(date)}</b><span>${esc(w.area)} · ${clk(w.from)} لـ ${clk(w.to)} · ${done}/${f.inW.length} اتزاروا</span></div>${set}${routeBox('',f,date).replace(/^<section class="day[^"]*">|<\/section>$/g,'')}</section>`}).join('');
 }
 // ---- reminders ----
-function renderRem(){
-  const t=today(),D=st.doctors,c=st.cfg;
-  const row=d=>prow(d,{area:1,sub:(d.remind?(d.remind<t?'متأخر من '+short(d.remind):d.remind===t?'النهارده':dname(d.remind)+' '+short(d.remind)):'آخر زيارة من '+since(d.last)+' يوم')+(d.remindNote?' — '+d.remindNote:''),btns:`<button class="v" data-v="${esc(d.id)}" aria-pressed="${d.visited===t}">${d.visited===t?'✓':'اتزار'}</button><button data-r="${esc(d.id)}">${d.remind?'غيّر':'فكّريني'}</button>`});
+function renderRem(){const t=today(),D=st.doctors;
+  const row=d=>prow(d,{area:1,sub:(d.remind?(d.remind<t?'متأخر من '+short(d.remind):d.remind===t?'النهارده':dname(d.remind)+' '+short(d.remind)):'آخر زيارة من '+since(d.last)+' يوم')+(d.remindNote?' — '+d.remindNote:''),btns:`<button class="v" data-v="${esc(d.id)}" aria-pressed="${d.visited===t}">${d.visited===t?'✓':'اتزار'}</button><button data-r="${esc(d.id)}">${d.remind?'غيّر':'فكّرني'}</button>`});
   const now=D.filter(dueRem).sort((a,b)=>a.remind.localeCompare(b.remind)||(a.time||9999)-(b.time||9999));
   const later=D.filter(d=>d.remind&&d.remind>t).sort((a,b)=>a.remind.localeCompare(b.remind));
-  const stale=D.filter(d=>!d.remind&&d.last&&since(d.last)>=c.stale).sort((a,b)=>a.last.localeCompare(b.last));
+  const stale=D.filter(d=>!d.remind&&d.last&&since(d.last)>=14).sort((a,b)=>a.last.localeCompare(b.last));
   const box=(h,p,arr,empty)=>`<div class="sec"><h2>${h}</h2>${p?`<p>${p}</p>`:''}${arr.length?`<div class="day">${arr.map(row).join('')}</div>`:`<div class="empty" style="padding:16px">${empty}</div>`}</div>`;
-  $('rems').innerHTML=box('النهارده والمتأخرين','الأماكن اللي ميعاد تذكيرها جه أو فات.',now,'مفيش تذكيرات مستنية')+box('تذكيرات جاية','',later,'مفيش')+box(`بقالهم ${c.stale} يوم أو أكتر متزاروش`,'بتظهر هنا لوحدها من غير ما تحطي تذكير.',stale,'مفيش');
+  $('rems').innerHTML=box('النهارده والمتأخرين','الأماكن اللي ميعاد تذكيرها جه أو فات.',now,'مفيش تذكيرات مستنية')+box('تذكيرات جاية','',later,'مفيش')+box('بقالهم 14 يوم أو أكتر متزاروش','بتظهر هنا لوحدها.',stale,'مفيش');
 }
 
 // ---- events ----
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;render();window.scrollTo(0,0)};
-$('todayBanner').onclick=()=>{tab=(st.plan?.days||[]).some(x=>x.date===today())?'plan':'rem';render();window.scrollTo(0,0)};
+$('todayBanner').onclick=()=>{const w=st.week[new Date().getDay()];if(w&&w.area){trip={area:w.area,from:w.from,to:w.to,show:true};saveTrip()}else tab='rem';render()};
+function saveTrip(){try{localStorage.setItem('trip-v1',JSON.stringify(trip))}catch(e){}}
+$('tGo').onclick=()=>{trip={area:$('tArea').value,from:+$('tFrom').value,to:+$('tTo').value,show:true};if(trip.to<trip.from)[trip.from,trip.to]=[trip.to,trip.from];saveTrip();render();$('tripOut').scrollIntoView({behavior:'smooth',block:'start'})};
 $('tiles').onclick=e=>{const b=e.target.closest('[data-kind]');if(!b)return;kind=b.dataset.kind;area='all';spec='all';time='all';$('q').value='';tab='list';render();window.scrollTo(0,0)};
 $('backBtn').onclick=()=>{tab='home';render();window.scrollTo(0,0)};
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;time='all';render()};
+$('areas').onclick=e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;time='all';render()};
 $('specs').onclick=e=>{const b=e.target.closest('button');if(!b)return;spec=b.dataset.s;time='all';render()};
 $('times').onclick=e=>{const b=e.target.closest('button');if(!b)return;time=b.dataset.t==='all'?'all':+b.dataset.t;render()};
 $('q').oninput=render;$('hideDone').onchange=render;
+$('plan').addEventListener('change',e=>{const s=e.target.closest('select');const box=s&&s.closest('.dset');if(!box)return;const wd=box.dataset.wd,w=st.week[wd]||{from:780,to:960};
+  w[s.dataset.f]=s.dataset.f==='area'?s.value:+s.value;if(!w.area){delete st.week[wd]}else{if(w.to<w.from)[w.from,w.to]=[w.to,w.from];st.week[wd]=w}save()});
 let armed=null,armT=null;
-document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#tiles'))return;const T=today();
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#tiles')||b.closest('.trip'))return;const T=today();
   if(b.dataset.v){const d=byId(b.dataset.v);setVisited(d,d.visited!==T);save()}
   else if(b.dataset.p){const d=byId(b.dataset.id),k=b.dataset.p;if(d[k]===T){d[k]=d[k+'Prev']||'';delete d[k+'Prev']}else{if(d[k])d[k+'Prev']=d[k];d[k]=T;setVisited(d,true)}save()}
   else if(b.dataset.e)openForm(byId(b.dataset.e));
   else if(b.dataset.r)openRem(byId(b.dataset.r));
-  else if(b.dataset.x){if(armed!==b.dataset.x){armed=b.dataset.x;b.textContent='متأكدة؟ دوسي تاني';b.classList.add('armed');clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},4000);return}
-    armed=null;removeDoc(b.dataset.x)}
-  else if(b.dataset.unplan){const day=st.plan.days.find(x=>x.date===b.dataset.day);day.ids=day.ids.filter(i=>i!==b.dataset.unplan);save()}});
-function removeDoc(id){st.doctors=st.doctors.filter(x=>x.id!==id);if(st.plan)st.plan.days.forEach(x=>x.ids=x.ids.filter(i=>i!==id));save()}
-$('cPer').onchange=()=>{st.cfg.per=+$('cPer').value;save()};
-$('cPerH').onchange=()=>{st.cfg.perH=+$('cPerH').value;save()};
-$('cPerP').onchange=()=>{st.cfg.perP=+$('cPerP').value;save()};
-$('cSpec').onchange=()=>{st.cfg.spec=$('cSpec').value;save()};
-$('cDays').onchange=e=>{const i=+e.target.dataset.d;const s=new Set(st.cfg.days);e.target.checked?s.add(i):s.delete(i);st.cfg.days=[...s];save()};
-$('genPlan').onclick=()=>{const m=genPlan();if(m)$('plan').innerHTML=`<div class="empty">${m}</div>`};
+  else if(b.dataset.x){if(armed!==b.dataset.x){armed=b.dataset.x;b.textContent='متأكد؟ دوس تاني';b.classList.add('armed');clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},4000);return}
+    armed=null;removeDoc(b.dataset.x)}});
+function removeDoc(id){st.doctors=st.doctors.filter(x=>x.id!==id);save()}
 
-// ---- form ----
-let editing=null,delArmed=false;
-function syncKind(){const k=$('fKind').value,c=k==='clinic';$('fSpecW').hidden=!c;$('fSubW').hidden=!c;$('fNameL').textContent=c?'اسم الدكتور':'الاسم';$('fTimeL').textContent=c?'بيوصل العيادة الساعة':k==='hosp'?'ميعاد الزيارة (الصبح)':'ميعاد الزيارة'}
+// ---- form + GPS ----
+let editing=null,delArmed=false,gps=null;
+function gpsShow(){$('fGpsState').innerHTML=gps?`اتحفظ ✓ (دقة حوالي ${Math.round(gps.acc||0)} متر) — <a href="https://www.google.com/maps/search/?api=1&query=${gps.lat},${gps.lng}" target="_blank" rel="noopener">شوفه على الخريطة</a> · <a href="#" id="gpsClr">شيله</a>`:'مفيش لوكيشن محفوظ. دوس الزرار وأنت واقف في المكان.';$('fGps').textContent=gps?'📍 حدّث اللوكيشن':'📍 احفظ اللوكيشن اللي أنا فيه دلوقتي'}
+$('fGps').onclick=()=>{if(!navigator.geolocation){$('fGpsState').textContent='الموبايل ده مش بيدي لوكيشن هنا';return}
+  $('fGpsState').textContent='بيحدد مكانك…';
+  navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};gpsShow()},
+    err=>{$('fGpsState').textContent=err.code===1?'محتاج تسمح بالوصول للوكيشن: من الإعدادات ← Safari ← Location ← Allow، وجرب تاني':'مقدرش يحدد المكان، جرب تاني وأنت في مكان مفتوح'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+$('fGpsState').addEventListener('click',e=>{if(e.target.id==='gpsClr'){e.preventDefault();gps=null;gpsShow()}});
+function syncKind(){const k=$('fKind').value,c=k==='clinic';$('fSpecW').hidden=!c;$('fNameL').textContent=c?'اسم الدكتور':'الاسم';$('fTimeL').textContent=c?'بيوصل العيادة الساعة':k==='hosp'?'ميعاد الزيارة (الصبح)':'ميعاد الزيارة'}
 $('fKind').onchange=syncKind;
-function openForm(d){editing=d||null;delArmed=false;
-  $('fTitle').textContent=d?'تعديل':KINDS[kind].add.replace('+ ','');
+$('fArea').onchange=()=>{$('fNewAreaW').hidden=$('fArea').value!=='__new'};
+function openForm(d){editing=d||null;delArmed=false;gps=d&&hasGps(d)?{lat:d.lat,lng:d.lng,acc:d.acc}:null;
+  $('fTitle').textContent=d?'تعديل':'إضافة مكان';
   $('fKind').value=d?.kind||kind;
-  $('fName').value=d?.name||'';$('fSub').value=d?.sub||'';$('fAddr').value=d?.addr||'';$('fPhone').value=d?.phone||'';$('fNote').value=d?.note||'';
-  $('fSpec').value=d?.spec||(spec==='all'?'ped':spec);$('fArea').value=d?.area||(area==='all'?'dokki':area);$('fTime').value=d?(d.time||0):(time==='all'?0:time);
-  $('fDel').hidden=!d;$('fDel').textContent='امسح';$('fErr').textContent='';syncKind();$('ov').hidden=false}
+  $('fName').value=d?.name||'';$('fAddr').value=d?.addr||'';$('fPhone').value=d?.phone||'';$('fNote').value=d?.note||'';
+  $('fSpec').value=d?.spec||(spec==='all'?'ped':spec);
+  const ar=d?.area||(area!=='all'?area:(tab==='home'?trip.area:st.areas[0]));
+  $('fArea').innerHTML=aOpts(ar,'<option value="__new">+ منطقة جديدة…</option>');$('fNewAreaW').hidden=true;$('fNewArea').value='';
+  $('fTime').innerHTML=tOpts(d?(d.time||0):(time==='all'?0:time),true);
+  $('fDel').hidden=!d;$('fDel').textContent='امسح';$('fErr').textContent='';syncKind();gpsShow();$('ov').hidden=false}
 $('addBtn').onclick=()=>openForm();
 $('fCancel').onclick=()=>$('ov').hidden=true;
-$('fDel').onclick=()=>{if(!delArmed){delArmed=true;$('fDel').textContent='متأكدة؟';return}
-  $('ov').hidden=true;removeDoc(editing.id)};
-$('form').onsubmit=e=>{e.preventDefault();let name=$('fName').value.trim();if(!name){$('fErr').textContent='اكتبي الاسم';return}
+$('fDel').onclick=()=>{if(!delArmed){delArmed=true;$('fDel').textContent='متأكد؟';return}$('ov').hidden=true;removeDoc(editing.id)};
+$('form').onsubmit=e=>{e.preventDefault();let name=$('fName').value.trim();if(!name){$('fErr').textContent='اكتب الاسم';return}
+  let ar=$('fArea').value;if(ar==='__new'){ar=$('fNewArea').value.trim();if(!ar){$('fErr').textContent='اكتب اسم المنطقة';return}if(!st.areas.includes(ar))st.areas.push(ar)}
   const k=$('fKind').value;if(k==='clinic'&&!/^د\.?\s/.test(name))name='د. '+name;
-  const v={kind:k,name,spec:k==='clinic'?$('fSpec').value:'',sub:k==='clinic'?$('fSub').value.trim():'',area:$('fArea').value,time:+$('fTime').value,addr:$('fAddr').value.trim(),phone:$('fPhone').value.trim(),note:$('fNote').value.trim()};
-  if(editing)Object.assign(editing,v);else st.doctors.push({id:'d'+Date.now().toString(36),...v});
+  const v={kind:k,name,spec:k==='clinic'?$('fSpec').value:'',area:ar,time:+$('fTime').value,addr:$('fAddr').value.trim(),phone:$('fPhone').value.trim(),note:$('fNote').value.trim()};
+  if(gps){v.lat=gps.lat;v.lng=gps.lng;v.acc=gps.acc}
+  if(editing){Object.assign(editing,v);if(!gps){delete editing.lat;delete editing.lng;delete editing.acc}}else st.doctors.push({id:'d'+Date.now().toString(36),...v});
   $('ov').hidden=true;save()};
 
 // ---- reminder sheet ----
 let rDoc=null,rPick='';
 const QUICK=[['بكرة',1],['بعد يومين',2],['الأسبوع الجاي',7]];
 function calLink(){if(!rDoc||!rPick)return '#';const a=rPick.replace(/-/g,''),b=addD(rPick,1).replace(/-/g,'');
-  const det=[rDoc.sub,rDoc.addr,AREAS[rDoc.area],rDoc.time?'الميعاد '+clk(rDoc.time):'',$('rNote').value.trim(),mapUrl(rDoc)].filter(Boolean).join(' — ');
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زيارة '+rDoc.name)+'&dates='+a+'/'+b+'&details='+encodeURIComponent(det)+'&location='+encodeURIComponent([rDoc.addr,AREAS[rDoc.area],'الجيزة'].filter(Boolean).join('، '))}
+  const det=[rDoc.addr,rDoc.area,rDoc.time?'الميعاد '+clk(rDoc.time):'',$('rNote').value.trim(),mapUrl(rDoc)].filter(Boolean).join(' — ');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('زيارة '+rDoc.name)+'&dates='+a+'/'+b+'&details='+encodeURIComponent(det)+'&location='+encodeURIComponent(placeQ(rDoc))}
 function syncR(){$('rQuick').innerHTML=QUICK.map(([l,n])=>`<button type="button" data-n="${n}" aria-pressed="${rPick===addD(today(),n)}">${l}</button>`).join('');$('rDate').value=rPick;$('rCal').href=calLink();$('rCal').style.opacity=rPick?1:.4;$('rErr').textContent=''}
-function openRem(d){rDoc=d;rPick=d.remind||'';$('rTitle').textContent='فكّريني بـ '+d.name;$('rNote').value=d.remindNote||'';$('rClear').hidden=!d.remind;syncR();$('ovR').hidden=false}
+function openRem(d){rDoc=d;rPick=d.remind||'';$('rTitle').textContent='فكّرني بـ '+d.name;$('rNote').value=d.remindNote||'';$('rClear').hidden=!d.remind;syncR();$('ovR').hidden=false}
 $('rQuick').onclick=e=>{const b=e.target.closest('button');if(!b)return;rPick=addD(today(),+b.dataset.n);syncR()};
 $('rDate').onchange=()=>{rPick=$('rDate').value;syncR()};
 $('rNote').oninput=()=>{$('rCal').href=calLink()};
-$('rCal').onclick=e=>{if(!rPick){e.preventDefault();$('rErr').textContent='اختاري اليوم الأول'}};
-$('rSave').onclick=()=>{if(!rPick){$('rErr').textContent='اختاري اليوم الأول';return}rDoc.remind=rPick;const n=$('rNote').value.trim();if(n)rDoc.remindNote=n;else delete rDoc.remindNote;$('ovR').hidden=true;save()};
+$('rCal').onclick=e=>{if(!rPick){e.preventDefault();$('rErr').textContent='اختار اليوم الأول'}};
+$('rSave').onclick=()=>{if(!rPick){$('rErr').textContent='اختار اليوم الأول';return}rDoc.remind=rPick;const n=$('rNote').value.trim();if(n)rDoc.remindNote=n;else delete rDoc.remindNote;$('ovR').hidden=true;save()};
 $('rClear').onclick=()=>{delete rDoc.remind;delete rDoc.remindNote;$('ovR').hidden=true;save()};
 for(const o of ['ov','ovR','ov2','ovT'])$(o).addEventListener('click',e=>{if(e.target.id===o)$(o).hidden=true});
 
 // ---- backup ----
 let mode='';
-$('backupBtn').onclick=()=>{mode='b';$('bTitle').textContent='نسخة احتياطية';$('bHelp').textContent='دوسي «نسخ» وابعتي الكلام لنفسك على واتساب، عشان لو احتجتي ترجّعي الداتا.';$('bText').value=JSON.stringify(st.doctors);$('bGo').textContent='نسخ';$('bErr').textContent='';$('ov2').hidden=false};
-$('restoreBtn').onclick=()=>{mode='r';$('bTitle').textContent='استرجاع نسخة';$('bHelp').textContent='الزقي النسخة الاحتياطية هنا. هتحل مكان القايمة الحالية.';$('bText').value='';$('bGo').textContent='استرجاع';$('bErr').textContent='';$('ov2').hidden=false};
+$('backupBtn').onclick=()=>{mode='b';$('bTitle').textContent='نسخة احتياطية';$('bHelp').textContent='دوس «نسخ» وابعت الكلام لنفسك على واتساب أو تليجرام.';$('bText').value=JSON.stringify({doctors:st.doctors,areas:st.areas,week:st.week});$('bGo').textContent='نسخ';$('bErr').textContent='';$('ov2').hidden=false};
+$('restoreBtn').onclick=()=>{mode='r';$('bTitle').textContent='استرجاع نسخة';$('bHelp').textContent='الزق النسخة الاحتياطية هنا. هتحل مكان كل اللي على الموبايل.';$('bText').value='';$('bGo').textContent='استرجاع';$('bErr').textContent='';$('ov2').hidden=false};
 $('bClose').onclick=()=>$('ov2').hidden=true;
 $('bGo').onclick=async()=>{
-  if(mode==='b'){try{await navigator.clipboard.writeText($('bText').value);$('bErr').textContent='اتنسخت ✓'}catch(e){$('bText').focus();$('bText').setSelectionRange(0,1e7);$('bErr').textContent='الكلام اتحدد — دوسي عليه واختاري Copy'}return}
-  try{const a=JSON.parse($('bText').value);if(!Array.isArray(a))throw 0;st.doctors=a.filter(d=>d&&d.name&&AREAS[d.area]&&ALLT.includes(+d.time||0)).map(d=>({...d,kind:kindOf(d),time:+d.time||0}));$('ov2').hidden=true;save()}catch(e){$('bErr').textContent='النسخة دي مش مظبوطة'}};
+  if(mode==='b'){try{await navigator.clipboard.writeText($('bText').value);$('bErr').textContent='اتنسخت ✓'}catch(e){$('bText').focus();$('bText').setSelectionRange(0,1e7);$('bErr').textContent='الكلام اتحدد — دوس عليه واختار Copy'}return}
+  try{let a=JSON.parse($('bText').value);const o=Array.isArray(a)?{doctors:a}:a;if(!Array.isArray(o.doctors))throw 0;
+    st.doctors=o.doctors.filter(d=>d&&d.name).map(d=>({...d,kind:KINDS[d.kind]?d.kind:'clinic',time:+d.time||0,area:({dokki:'الدقي',mohandessin:'المهندسين'})[d.area]||d.area||'الدقي'}));
+    st.areas=[...new Set([...(o.areas||st.areas),...st.doctors.map(d=>d.area)])];if(o.week)st.week=o.week;$('ov2').hidden=true;save()}catch(e){$('bErr').textContent='النسخة دي مش مظبوطة'}};
 
 // ---- telegram daily backup (settings live only on this device) ----
 const TG='tg-v1';
@@ -488,29 +490,29 @@ const tgApi=(tok,m)=>'https://api.telegram.org/bot'+encodeURIComponent(tok).repl
 async function tgSend(manual){const c=tgGet();if(!c||!c.token||!c.chat)return false;
   const T=today(),D=st.doctors,body=new FormData();
   body.append('chat_id',c.chat);
-  body.append('caption',`نسخة احتياطية — ${dname(T)} ${short(T)}\n${D.length} مكان · ${D.filter(d=>d.visited===T).length} زيارة النهارده\nللاسترجاع: انسخي الكلام اللي في الملف والزقيه في «استرجاع نسخة».`);
-  body.append('document',new Blob([JSON.stringify(D)],{type:'text/plain'}),'backup-'+T+'.txt');
+  body.append('caption',`نسخة احتياطية — ${dname(T)} ${short(T)}\n${D.length} مكان · ${D.filter(d=>d.visited===T).length} زيارة النهارده\nللاسترجاع: انسخ الكلام اللي في الملف والزقه في «استرجاع نسخة».`);
+  body.append('document',new Blob([JSON.stringify({doctors:D,areas:st.areas,week:st.week})],{type:'text/plain'}),'backup-'+T+'.txt');
   try{const r=await fetch(tgApi(c.token,'sendDocument'),{method:'POST',body});const j=await r.json();if(!j.ok)throw new Error(j.description||'');
     c.last=T;tgSet(c);if(manual)$('tgErr').textContent='اتبعتت ✓';tgShow();return true}
-  catch(e){if(manual)$('tgErr').textContent='مابعتتش: '+(e.message||'اتأكدي من النت');return false}}
+  catch(e){if(manual)$('tgErr').textContent='مابعتتش: '+(e.message||'اتأكد من النت');return false}}
 function tgShow(){const c=tgGet();$('tgToken').value=c?.token||'';$('tgState').textContent=c?.chat?('مربوط ✓'+(c.last?' — آخر نسخة اتبعتت '+dname(c.last)+' '+short(c.last):'')):'مش مربوط لسه';$('tgOff').hidden=!c;$('tgNow').hidden=!c?.chat;$('tgBtn').textContent=c?.chat?'تليجرام ✓':'نسخة يومية على تليجرام'}
 $('tgBtn').onclick=()=>{$('tgErr').textContent='';tgShow();$('ovT').hidden=false};
 $('tgClose').onclick=()=>$('ovT').hidden=true;
 $('tgOff').onclick=()=>{tgSet(null);tgShow();$('tgErr').textContent='اتلغى الربط'};
 $('tgNow').onclick=()=>{$('tgErr').textContent='بيتبعت…';tgSend(true)};
-$('tgLink').onclick=async()=>{const tok=$('tgToken').value.trim();$('tgErr').textContent='';if(!/^\d+:[\w-]{20,}$/.test(tok)){$('tgErr').textContent='التوكن شكله مش مظبوط — انسخيه تاني من BotFather';return}
+$('tgLink').onclick=async()=>{const tok=$('tgToken').value.trim();$('tgErr').textContent='';if(!/^\d+:[\w-]{20,}$/.test(tok)){$('tgErr').textContent='التوكن شكله مش مظبوط — انسخه تاني من BotFather';return}
   $('tgErr').textContent='بيدور على الشات…';
   try{const r=await fetch(tgApi(tok,'getUpdates'));const j=await r.json();if(!j.ok)throw new Error(j.description||'التوكن غلط');
     const u=[...j.result].reverse().find(x=>(x.message||x.edited_message)?.chat);const chat=u&&(u.message||u.edited_message).chat.id;
-    if(!chat){$('tgErr').textContent='ابعتي أي رسالة للبوت الأول، وبعدين دوسي «اربطي» تاني';return}
+    if(!chat){$('tgErr').textContent='ابعت أي رسالة للبوت الأول، وبعدين دوس «اربط» تاني';return}
     tgSet({token:tok,chat});$('tgErr').textContent='اتربط، وبيبعت أول نسخة…';await tgSend(true)}
-  catch(e){$('tgErr').textContent='مقدرتش أربط: '+(e.message||'اتأكدي من النت')}};
+  catch(e){$('tgErr').textContent='مقدرتش أربط: '+(e.message||'اتأكد من النت')}};
 tgShow();
-setTimeout(()=>{const c=tgGet();if(c&&c.chat&&c.last!==today())tgSend(false)},2500);
+setTimeout(()=>{const c=tgGet();if(c&&c.chat&&c.last!==today()&&st.doctors.length)tgSend(false)},2500);
 
 render();
 (async()=>{try{art=await window.claude?.use?.('artifact')}catch(e){art=null}
-  $('saveNote').textContent=art?'التعديلات بتتحفظ تلقائي على الصفحة.':'التعديلات بتتحفظ على الموبايل ده — خدي نسخة احتياطية كل فترة.'})();
+  $('saveNote').textContent=art?'التعديلات بتتحفظ تلقائي على الصفحة.':'التعديلات بتتحفظ على الموبايل ده — النسخة اليومية على تليجرام بتحميها.'})();
 }
 </script>
 </body>
