@@ -165,6 +165,7 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
 </style>
 <main>
   <button class="banner" id="todayBanner" hidden></button>
+  <div class="sample" id="sampleBar" hidden><span>فيه <b id="sampleN"></b> أماكن تجريبية (مكتوب جنبها «تجربة»).</span><button id="clearSample">امسحهم كلهم</button></div>
   <section id="vHome">
     <div class="trip">
       <h2>رايح فين دلوقتي؟</h2>
@@ -212,6 +213,12 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
 .quick button{min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:15px}
 .quick button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .err{color:var(--acc);font-size:14px;min-height:1em;margin:0 0 6px}
+.dpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dpick button{min-height:42px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:14px}
+.dpick button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.days{font-size:13px;color:var(--mute);margin-top:3px}.days b{color:var(--ink);font-weight:500}
+.sample{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--warn);color:var(--warnInk);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.sample button{border:1px solid currentColor;background:none;color:inherit;border-radius:10px;min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap}
 </style>
 <div class="ov" id="ov" hidden>
   <form class="sheet" id="form">
@@ -228,6 +235,7 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
     </div>
     <label class="f" id="fNewAreaW" hidden><span>اسم المنطقة الجديدة</span><input id="fNewArea" placeholder="مثلاً: العجوزة"></label>
     <label class="f"><span id="fTimeL">الميعاد</span><select id="fTime"></select></label>
+    <div class="f"><span id="fDaysL">الأيام اللي بيكون موجود فيها</span><div class="dpick" id="fDays"></div><small class="meta">لو مختارتش ولا يوم، يبقى موجود كل الأيام.</small></div>
     <label class="f"><span>العنوان</span><input id="fAddr" placeholder="الشارع / علامة مميزة"></label>
     <label class="f"><span>التليفون</span><input id="fPhone" inputmode="tel"></label>
     <label class="f"><span>ملاحظات</span><textarea id="fNote" rows="2"></textarea></label>
@@ -273,7 +281,7 @@ main{padding:16px max(5vw,16px) calc(110px + env(safe-area-inset-bottom));max-wi
   </div>
 </div>
 
-<script type="application/json" id="data">{"v": 4, "doctors": [], "areas": ["الدقي", "المهندسين"], "week": {}, "at": 1796593359342}</script>
+<script type="application/json" id="data">{"v": 4, "doctors": [{"id": "s0", "sample": true, "kind": "clinic", "name": "د. أحمد تجربة", "spec": "ped", "area": "المهندسين", "time": 780, "days": [6, 1, 3], "addr": "ش شهاب", "phone": "", "note": ""}, {"id": "s1", "sample": true, "kind": "clinic", "name": "د. منى تجربة", "spec": "chest", "area": "المهندسين", "time": 810, "days": [0, 2, 4], "addr": "ش جامعة الدول", "phone": "", "note": ""}, {"id": "s2", "sample": true, "kind": "clinic", "name": "د. كريم تجربة", "spec": "int", "area": "المهندسين", "time": 840, "days": [], "addr": "ش لبنان", "phone": "", "note": ""}, {"id": "s3", "sample": true, "kind": "clinic", "name": "د. سارة تجربة", "spec": "ped", "area": "المهندسين", "time": 900, "days": [6, 0, 1], "addr": "ش السودان", "phone": "", "note": ""}, {"id": "s4", "sample": true, "kind": "clinic", "name": "د. عمرو تجربة", "spec": "chest", "area": "المهندسين", "time": 960, "days": [2, 3], "addr": "ش البطل أحمد عبد العزيز", "phone": "", "note": ""}, {"id": "s5", "sample": true, "kind": "clinic", "name": "د. هبة تجربة", "spec": "int", "area": "الدقي", "time": 720, "days": [6, 2], "addr": "ش التحرير", "phone": "", "note": ""}, {"id": "s6", "sample": true, "kind": "clinic", "name": "د. خالد تجربة", "spec": "ped", "area": "الدقي", "time": 750, "days": [0, 1, 4], "addr": "ش مصدق", "phone": "", "note": ""}, {"id": "s7", "sample": true, "kind": "clinic", "name": "د. ياسمين تجربة", "spec": "chest", "area": "الدقي", "time": 870, "days": [], "addr": "ش محيي الدين أبو العز", "phone": "", "note": ""}, {"id": "s8", "sample": true, "kind": "clinic", "name": "د. طارق تجربة", "spec": "int", "area": "الدقي", "time": 990, "days": [3, 4], "addr": "ش ميشيل باخوم", "phone": "", "note": ""}, {"id": "s9", "sample": true, "kind": "clinic", "name": "د. نهى تجربة", "spec": "ped", "area": "الدقي", "time": 1020, "days": [6, 0, 1, 2, 3, 4], "addr": "ميدان الدقي", "phone": "", "note": ""}], "areas": ["الدقي", "المهندسين"], "week": {}, "at": 1796593726604}</script>
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -301,6 +309,8 @@ const short=s=>{if(!s)return '';const d=parse(s);return d.getDate()+'/'+(d.getMo
 const dname=s=>DAYN[parse(s).getDay()];
 const since=s=>s?Math.round((parse(today())-parse(s))/864e5):null;
 const weekStart=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+1)%7));return iso(d)};
+const daysTxt=d=>d.days&&d.days.length&&d.days.length<7?WEEK.filter(i=>d.days.includes(i)).map(i=>DAYN[i]).join('، '):'كل الأيام';
+const onDay=(d,wd)=>!d.days||!d.days.length||d.days.includes(+wd);
 const hasGps=d=>typeof d.lat==='number'&&typeof d.lng==='number';
 const placeQ=d=>hasGps(d)?d.lat.toFixed(6)+','+d.lng.toFixed(6):[d.name,d.addr,d.area,'مصر'].filter(Boolean).join(' ');
 const mapUrl=d=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(placeQ(d));
@@ -332,7 +342,7 @@ function setVisited(d,on){const T=today();
   if(on){if(d.visited!==T){d.lastPrev=d.last||'';d.visited=T;d.last=T}if(d.remind&&d.remind<=T){delete d.remind;delete d.remindNote}}
   else{d.visited='';d.last=d.lastPrev||'';delete d.lastPrev}}
 // places that fit an area + time window, ordered by time then kind
-function fits(ar,from,to){const L=st.doctors.filter(d=>d.area===ar);
+function fits(ar,from,to,wd){const L=st.doctors.filter(d=>d.area===ar&&(wd==null||onDay(d,wd)));
   const inW=L.filter(d=>d.time&&d.time>=from&&d.time<=to).sort((a,b)=>a.time-b.time||KORDER.indexOf(a.kind)-KORDER.indexOf(b.kind));
   const unk=L.filter(d=>!d.time).sort((a,b)=>KORDER.indexOf(a.kind)-KORDER.indexOf(b.kind));
   return {inW,unk}}
@@ -346,15 +356,16 @@ function render(){
   $('vHome').hidden=tab!=='home';$('vList').hidden=tab!=='list';$('bar').hidden=tab!=='list';$('vPlan').hidden=tab!=='plan';$('vRem').hidden=tab!=='rem';
   $('addBtn').hidden=!(tab==='list'||tab==='home');$('addBtn').textContent=tab==='list'?KINDS[kind].add:'+ إضافة مكان';
   const w=st.week[new Date().getDay()],bits=[];
-  if(w&&w.area){const n=fits(w.area,w.from,w.to).inW.filter(d=>d.visited!==t).length;bits.push(`النهارده ${w.area} من ${clk(w.from)} لـ ${clk(w.to)}: ${n} زيارة`)}
+  if(w&&w.area){const n=fits(w.area,w.from,w.to,new Date().getDay()).inW.filter(d=>d.visited!==t).length;bits.push(`النهارده ${w.area} من ${clk(w.from)} لـ ${clk(w.to)}: ${n} زيارة`)}
   if(due)bits.push(`${due} تذكير مستني`);
   $('todayBanner').hidden=!bits.length||tab!=='home';$('todayBanner').textContent=bits.join(' · ')+' ←';
+  const sn=st.doctors.filter(d=>d.sample).length;$('sampleBar').hidden=!sn||tab==='rem';$('sampleN').textContent=sn;
   if(tab==='home')renderHome();else if(tab==='list')renderList();else if(tab==='plan')renderPlan();else renderRem();
 }
 function renderHome(){const D=st.doctors,t=today();
   if(!st.areas.includes(trip.area))trip.area=st.areas[0];
   $('tArea').innerHTML=aOpts(trip.area);$('tFrom').innerHTML=tOpts(trip.from);$('tTo').innerHTML=tOpts(trip.to);
-  $('tripOut').innerHTML=trip.show?routeBox(`${trip.area} — من ${clk(trip.from)} لـ ${clk(trip.to)}`,fits(trip.area,trip.from,trip.to),null):'';
+  $('tripOut').innerHTML=trip.show?routeBox(`${trip.area} — النهارده ${DAYN[new Date().getDay()]} من ${clk(trip.from)} لـ ${clk(trip.to)}`,fits(trip.area,trip.from,trip.to,new Date().getDay()),null):'';
   $('tiles').innerHTML=KORDER.map(k=>{const L=D.filter(d=>d.kind===k);const v=L.filter(d=>d.visited===t).length;
     return `<button class="tile k-${k}" data-kind="${k}"><span class="ic">${ICON[k]}</span><span><b>${KINDS[k].t}</b><span>${L.length?L.length+' مكان':'فاضية — ضيف أول واحد'}${v?' · اتزار النهارده '+v:''}</span></span><span class="go">‹</span></button>`}).join('')}
 function routeBox(title,{inW,unk},day){const t=today();
@@ -380,15 +391,15 @@ function remLine(d){if(!d.remind)return '';const n=since(d.remind);const w=n>0?`
 function card(d){const t=today(),v=d.visited===t,id=esc(d.id),k=d.kind;
   const pb=(f,cls,name)=>`<button class="${cls}" data-p="${f}" data-id="${id}" aria-pressed="${d[f]===t}">${d[f]===t?'✓ ':''}${name}<small>${d[f]?(d[f]===t?'اتعرض النهارده':'آخر مرة '+short(d[f])):'لسه ماتعرضش'}</small></button>`;
   const lv=d.last&&d.last!==t?`<div class="meta">آخر زيارة: ${dname(d.last)} ${short(d.last)}</div>`:'';
-  return `<article class="doc k-${k}${v?' done':''}"><div class="top"><div class="who"><a class="pin ic${hasGps(d)?'':' nogps'}" href="${mapUrl(d)}" target="_blank" rel="noopener" aria-label="لوكيشن ${esc(d.name)}">${ICON[k]}<i>${hasGps(d)?'لوكيشن':'بالعنوان'}</i></a><div><h3>${esc(d.name)}</h3>${d.addr?`<div class="meta">${esc(d.addr)}</div>`:''}${lv}</div></div><div class="tags"><span class="tag">${esc(d.area)}</span>${k==='clinic'&&SPECS[d.spec]?`<span class="tag sp">${SPECS[d.spec]}</span>`:''}</div></div>${remLine(d)}${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="prods">${pb('sym','sy','سيمبيكورت')}${pb('pul','pu','بلميكورت')}</div><div class="acts"><button class="v" data-v="${id}" aria-pressed="${v}">${v?'✓ اتزار':'اتزار'}</button><button data-r="${id}">فكّرني</button>${d.phone?`<a href="tel:${esc(d.phone.replace(/[^\d+]/g,''))}">اتصال ${esc(d.phone)}</a>`:''}<button data-e="${id}">تعديل</button><button class="x" data-x="${id}">امسح</button></div></article>`}
-function prow(d,o){return `<div class="pr k-${d.kind}${o.done?' done':''}"><div class="t${d.time?'':' u'}">${d.time?clk(d.time):'مش معروف'}</div><div class="n"><span class="k"></span>${esc(d.name)}<small>${KINDS[d.kind].one}${d.kind==='clinic'&&SPECS[d.spec]?' '+SPECS[d.spec]:''}${o.area?' · '+esc(d.area):''} · ${esc(o.sub||d.addr||'')}</small></div><div class="b">${o.btns}</div></div>`}
+  return `<article class="doc k-${k}${v?' done':''}"><div class="top"><div class="who"><a class="pin ic${hasGps(d)?'':' nogps'}" href="${mapUrl(d)}" target="_blank" rel="noopener" aria-label="لوكيشن ${esc(d.name)}">${ICON[k]}<i>${hasGps(d)?'لوكيشن':'بالعنوان'}</i></a><div><h3>${esc(d.name)}${d.sample?' <span class="tag sp">تجربة</span>':''}</h3><div class="days">موجود: <b>${daysTxt(d)}</b></div>${d.addr?`<div class="meta">${esc(d.addr)}</div>`:''}${lv}</div></div><div class="tags"><span class="tag">${esc(d.area)}</span>${k==='clinic'&&SPECS[d.spec]?`<span class="tag sp">${SPECS[d.spec]}</span>`:''}</div></div>${remLine(d)}${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="prods">${pb('sym','sy','سيمبيكورت')}${pb('pul','pu','بلميكورت')}</div><div class="acts"><button class="v" data-v="${id}" aria-pressed="${v}">${v?'✓ اتزار':'اتزار'}</button><button data-r="${id}">فكّرني</button>${d.phone?`<a href="tel:${esc(d.phone.replace(/[^\d+]/g,''))}">اتصال ${esc(d.phone)}</a>`:''}<button data-e="${id}">تعديل</button><button class="x" data-x="${id}">امسح</button></div></article>`}
+function prow(d,o){return `<div class="pr k-${d.kind}${o.done?' done':''}"><div class="t${d.time?'':' u'}">${d.time?clk(d.time):'مش معروف'}</div><div class="n"><span class="k"></span>${esc(d.name)}<small>${KINDS[d.kind].one}${d.kind==='clinic'&&SPECS[d.spec]?' '+SPECS[d.spec]:''}${o.area?' · '+esc(d.area):''}${d.days&&d.days.length&&d.days.length<7?' · '+daysTxt(d):''} · ${esc(o.sub||d.addr||'')}</small></div><div class="b">${o.btns}</div></div>`}
 
 // ---- weekly plan: each day = area + hours ----
 function renderPlan(){const t=today(),ws=weekStart(t);
   $('plan').innerHTML=WEEK.map(wd=>{const date=addD(ws,(wd+1)%7),w=st.week[wd]||{};
     const set=`<div class="dset" data-wd="${wd}"><select data-f="area"><option value="">مش شغال</option>${aOpts(w.area)}</select><select data-f="from" ${w.area?'':'disabled'}>${tOpts(w.from||780)}</select><select data-f="to" ${w.area?'':'disabled'}>${tOpts(w.to||960)}</select></div>`;
     if(!w.area)return `<section class="day${date===t?' today':''}"><div class="dh"><b>${DAYN[wd]} ${short(date)}</b><span>إجازة / مش متحدد</span></div>${set}</section>`;
-    const f=fits(w.area,w.from,w.to),done=f.inW.filter(d=>d.last&&d.last>=date).length;
+    const f=fits(w.area,w.from,w.to,wd),done=f.inW.filter(d=>d.last&&d.last>=date).length;
     return `<section class="day${date===t?' today':''}"><div class="dh"><b>${DAYN[wd]} ${short(date)}</b><span>${esc(w.area)} · ${clk(w.from)} لـ ${clk(w.to)} · ${done}/${f.inW.length} اتزاروا</span></div>${set}${routeBox('',f,date).replace(/^<section class="day[^"]*">|<\/section>$/g,'')}</section>`}).join('');
 }
 // ---- reminders ----
@@ -407,6 +418,7 @@ $('todayBanner').onclick=()=>{const w=st.week[new Date().getDay()];if(w&&w.area)
 function saveTrip(){try{localStorage.setItem('trip-v1',JSON.stringify(trip))}catch(e){}}
 $('tGo').onclick=()=>{trip={area:$('tArea').value,from:+$('tFrom').value,to:+$('tTo').value,show:true};if(trip.to<trip.from)[trip.from,trip.to]=[trip.to,trip.from];saveTrip();render();$('tripOut').scrollIntoView({behavior:'smooth',block:'start'})};
 $('tiles').onclick=e=>{const b=e.target.closest('[data-kind]');if(!b)return;kind=b.dataset.kind;area='all';spec='all';time='all';$('q').value='';tab='list';render();window.scrollTo(0,0)};
+$('clearSample').onclick=()=>{st.doctors=st.doctors.filter(d=>!d.sample);save()};
 $('backBtn').onclick=()=>{tab='home';render();window.scrollTo(0,0)};
 $('areas').onclick=e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.a;time='all';render()};
 $('specs').onclick=e=>{const b=e.target.closest('button');if(!b)return;spec=b.dataset.s;time='all';render()};
@@ -432,10 +444,13 @@ $('fGps').onclick=()=>{if(!navigator.geolocation){$('fGpsState').textContent='ا
   navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};gpsShow()},
     err=>{$('fGpsState').textContent=err.code===1?'محتاج تسمح بالوصول للوكيشن: من الإعدادات ← Safari ← Location ← Allow، وجرب تاني':'مقدرش يحدد المكان، جرب تاني وأنت في مكان مفتوح'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
 $('fGpsState').addEventListener('click',e=>{if(e.target.id==='gpsClr'){e.preventDefault();gps=null;gpsShow()}});
-function syncKind(){const k=$('fKind').value,c=k==='clinic';$('fSpecW').hidden=!c;$('fNameL').textContent=c?'اسم الدكتور':'الاسم';$('fTimeL').textContent=c?'بيوصل العيادة الساعة':k==='hosp'?'ميعاد الزيارة (الصبح)':'ميعاد الزيارة'}
+function syncKind(){const k=$('fKind').value,c=k==='clinic';$('fDaysL').textContent=c?'الأيام اللي الدكتور بيكون موجود فيها':'الأيام اللي ينفع تزوره فيها';$('fSpecW').hidden=!c;$('fNameL').textContent=c?'اسم الدكتور':'الاسم';$('fTimeL').textContent=c?'بيوصل العيادة الساعة':k==='hosp'?'ميعاد الزيارة (الصبح)':'ميعاد الزيارة'}
 $('fKind').onchange=syncKind;
 $('fArea').onchange=()=>{$('fNewAreaW').hidden=$('fArea').value!=='__new'};
-function openForm(d){editing=d||null;delArmed=false;gps=d&&hasGps(d)?{lat:d.lat,lng:d.lng,acc:d.acc}:null;
+let fDays=[];
+function drawDays(){$('fDays').innerHTML=WEEK.map(i=>`<button type="button" data-wd="${i}" aria-pressed="${fDays.includes(i)}">${DAYN[i]}</button>`).join('')+`<button type="button" data-wd="all" aria-pressed="${!fDays.length}">كل الأيام</button>`}
+$('fDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wd==='all')fDays=[];else{const i=+b.dataset.wd;fDays=fDays.includes(i)?fDays.filter(x=>x!==i):[...fDays,i];if(fDays.length===7)fDays=[]}drawDays()};
+function openForm(d){editing=d||null;delArmed=false;fDays=d&&d.days?[...d.days]:[];drawDays();gps=d&&hasGps(d)?{lat:d.lat,lng:d.lng,acc:d.acc}:null;
   $('fTitle').textContent=d?'تعديل':'إضافة مكان';
   $('fKind').value=d?.kind||kind;
   $('fName').value=d?.name||'';$('fAddr').value=d?.addr||'';$('fPhone').value=d?.phone||'';$('fNote').value=d?.note||'';
@@ -450,7 +465,7 @@ $('fDel').onclick=()=>{if(!delArmed){delArmed=true;$('fDel').textContent='متأ
 $('form').onsubmit=e=>{e.preventDefault();let name=$('fName').value.trim();if(!name){$('fErr').textContent='اكتب الاسم';return}
   let ar=$('fArea').value;if(ar==='__new'){ar=$('fNewArea').value.trim();if(!ar){$('fErr').textContent='اكتب اسم المنطقة';return}if(!st.areas.includes(ar))st.areas.push(ar)}
   const k=$('fKind').value;if(k==='clinic'&&!/^د\.?\s/.test(name))name='د. '+name;
-  const v={kind:k,name,spec:k==='clinic'?$('fSpec').value:'',area:ar,time:+$('fTime').value,addr:$('fAddr').value.trim(),phone:$('fPhone').value.trim(),note:$('fNote').value.trim()};
+  const v={days:[...fDays].sort(),kind:k,name,spec:k==='clinic'?$('fSpec').value:'',area:ar,time:+$('fTime').value,addr:$('fAddr').value.trim(),phone:$('fPhone').value.trim(),note:$('fNote').value.trim()};
   if(gps){v.lat=gps.lat;v.lng=gps.lng;v.acc=gps.acc}
   if(editing){Object.assign(editing,v);if(!gps){delete editing.lat;delete editing.lng;delete editing.acc}}else st.doctors.push({id:'d'+Date.now().toString(36),...v});
   $('ov').hidden=true;save()};
